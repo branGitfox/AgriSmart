@@ -1,6 +1,6 @@
 # AgriSmart
 <p align="center"><img src="/public//logo-agrismart.png">
-<p>une plateforme intelligente d'agriculture de précision pour l'optimisation de l'irrigation et des rendements agricoles</p>
+<p>Une plateforme intelligente d'agriculture de précision pour l'optimisation de l'irrigation et des rendements agricoles</p>
 
 # Architercture
 
@@ -12,7 +12,7 @@
 <li>React Router</li>
 <li>Redux pour gérer les states</li>
 <li>Tailwind Css </li>
-<li></li>
+
 </ul>
 
 ## API / Backend
