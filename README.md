@@ -4,16 +4,26 @@
 # Architercture
 
 ## Frontend
-
+<ul>
+<li>React JS</li>
+<li>Typescript</li>
+<li> Axios </li>
+<li>React Router</li>
+<li>Redux pour gérer les states</li>
+<li>Tailwind Css </li>
+<li></li>
+</ul>
 
 ## API / Backend
 <ul>
+<li>JWT</li>
 <li>Python</li>
 <li>FastAPI</li>
 <li>SQLAlchemy (ORM) </li>
 <li>Pydantic pour le schemas</li>
 <li>Postgresql</li>
 <li>Alembic pour les migrations de base données</li>
+<li>Websocket</li>
 </ul>
 
 ## Versioning / Devops
