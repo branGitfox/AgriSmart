@@ -38,11 +38,13 @@
 
 ## Integration Model IA 
 <li>
+  
   `(1 er semestre)`
 </li>
   Nous allons pour commencer chercher un model gratuit sur hugging face
 
 <li>
+  
   `(2 nd  semestre)`
   Nous allons entrainer et integrer notre propre model
 </li>
