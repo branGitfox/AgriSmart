@@ -1,4 +1,5 @@
 # AgriSmart
+<p align="center"><img src="/public//logo-agrismart.png">
 <p>une plateforme intelligente d'agriculture de précision pour l'optimisation de l'irrigation et des rendements agricoles</p>
 
 # Architercture
