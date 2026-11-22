@@ -1,9 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import landscape from "../assets/landscape.png";
-import irrigation from "../assets/irrigation.png";
-import farmer from "../assets/famer.png";
-import ctafield from "../assets/cta-field.png";
+import landscape from "../assets/landscape.webp";
+import irrigation from "../assets/irrigation.webp";
+import farmer from "../assets/famer.webp";
+import ctafield from "../assets/cta-field.webp";
 import {
   Activity,
   ArrowUpRight,
@@ -81,7 +81,7 @@ function Photo({
   src,
   alt,
   className = "",
-  eager = false,
+ 
   position = "object-center",
 }: {
   src: string;
@@ -94,8 +94,8 @@ function Photo({
     <img
       src={src}
       alt={alt}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
+    //   loading={eager ? "eager" : "lazy"}
+    //   decoding="async"
       draggable={false}
       className={`h-full w-full object-cover ${position} ${className}`}
     />
@@ -268,7 +268,7 @@ function Hero() {
       id="top"
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-white"
     >
-      <div className="relative z-10 mx-auto flex w-full max-w-[1100px] flex-col items-center px-6 pt-[112px] text-center md:pt-[118px]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1100px] flex-col items-center px-6 pt-[144px] text-center md:pt-[156px]">
         <motion.h1
           initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
