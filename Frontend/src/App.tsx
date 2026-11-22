@@ -1,10 +1,15 @@
 import { createBrowserRouter, RouterProvider } from "react-router"
 import Landing from "./pages/Landing"
+import Login from "./pages/Login"
 
 const router = createBrowserRouter([
   {
-    path:"/",
+    index:true,
     element:<Landing/>
+  },
+  {
+    path:"/login",
+    element:<Login/>
   }
 ])
 
