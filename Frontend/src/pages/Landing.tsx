@@ -16,6 +16,7 @@ import {
   Sprout,
   X,
 } from "lucide-react";
+import { Link } from "react-router";
 
 const HERO_IMAGE = landscape;
 const PLATFORM_IMAGE = irrigation;
@@ -205,13 +206,13 @@ function Navbar() {
         </ul>
 
         <div className="col-start-3 flex h-full items-center justify-end gap-6">
-          <a
-            href="#"
+          <Link
+            to="/login"
             className="hidden text-[13px] leading-none transition-opacity hover:opacity-60 md:block"
             style={{ color: INK }}
           >
             Se connecter
-          </a>
+          </Link>
           <div className="hidden md:flex md:items-center">
             <PillButton>Demander une démo</PillButton>
           </div>
