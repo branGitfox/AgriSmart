@@ -275,16 +275,16 @@ function Hero() {
           className="text-[clamp(2.4rem,6.4vw,5rem)] font-normal leading-[1.02] tracking-[-0.035em]"
           style={{ color: "#262626" }}
         >
-          Une agriculture plus intelligente.
+            Agriculture intelligente.
           <br />
-          De meilleures décisions.
+          Meilleure decision.
         </motion.h1>
 
         <motion.p
           initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease }}
-          className="mt-8 max-w-[560px] text-[15px] leading-[1.55] text-neutral-400 md:text-[16px]"
+          className="mt-8 max-w-[780px] text-[15px] leading-[1.55] text-neutral-400 md:text-[16px]"
         >
           Découvrez une façon plus intelligente de gérer vos parcelles agricoles
           grâce aux données en temps réel, à la surveillance intelligente et à
