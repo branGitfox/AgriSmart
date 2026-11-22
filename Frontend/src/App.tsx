@@ -1,8 +1,16 @@
+import { createBrowserRouter, RouterProvider } from "react-router"
+import Landing from "./pages/Landing"
 
+const router = createBrowserRouter([
+  {
+    path:"/",
+    element:<Landing/>
+  }
+])
 
 function App() {
   return (
-    <div className="bg-red-500">App</div>
+    <RouterProvider router={router} />
   )
 }
 
