@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from "react-router"
 import Landing from "./pages/Landing"
 import Login from "./pages/Login"
 import Admin from "./pages/admin/Admin"
+import Overview from "./pages/admin/Overview"
 
 const router = createBrowserRouter([
   {
@@ -10,7 +11,7 @@ const router = createBrowserRouter([
     children:[
       {
         index:true,
-        // element:<div>Admin</div>
+        element:<Overview />
       }
     ]
   },
