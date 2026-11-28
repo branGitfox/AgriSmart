@@ -1,29 +1,33 @@
 import { createBrowserRouter, RouterProvider } from "react-router"
 import Landing from "./pages/Landing"
 import Login from "./pages/Login"
+import Signup from "./pages/Signup"
 import Admin from "./pages/admin/Admin"
 import Overview from "./pages/admin/Overview"
 
 const router = createBrowserRouter([
   {
-    path:"/admin",
-    element:<Admin/>,
-    children:[
+    path: "/admin",
+    element: <Admin />,
+    children: [
       {
-        index:true,
-        element:<Overview />
-      }
-    ]
-  },
-
-  {
-    index:true,
-    element:<Landing/>
+        index: true,
+        element: <Overview />,
+      },
+    ],
   },
   {
-    path:"/login",
-    element:<Login/>
-  }
+    index: true,
+    element: <Landing />,
+  },
+  {
+    path: "/login",
+    element: <Login />,
+  },
+  {
+    path: "/signup",
+    element: <Signup />,
+  },
 ])
 
 function App() {

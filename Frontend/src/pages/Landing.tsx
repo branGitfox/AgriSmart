@@ -235,10 +235,23 @@ function Logo() {
 function PillButton({
   children,
   href = "#",
+  to,
 }: {
   children: ReactNode;
   href?: string;
+  to?: string;
 }) {
+  if (to) {
+    return (
+      <Link
+        to={to}
+        className="inline-flex h-11 items-center rounded-full px-6 text-[15px] font-semibold shadow-[0_6px_16px_rgba(120,170,30,0.30)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        style={{ backgroundColor: LIME, color: INK }}
+      >
+        {children}
+      </Link>
+    )
+  }
   return (
     <a
       href={href}
@@ -247,7 +260,7 @@ function PillButton({
     >
       {children}
     </a>
-  );
+  )
 }
 
 function ExploreButton({
@@ -327,7 +340,7 @@ function Navbar() {
             Se connecter
           </Link>
           <div className="hidden md:flex md:items-center">
-            <PillButton>Demander une démo</PillButton>
+            <PillButton to="/signup">Demander une démo</PillButton>
           </div>
           <button
             type="button"
@@ -363,7 +376,7 @@ function Navbar() {
             </li>
           </ul>
           <div className="mt-5">
-            <PillButton>Demander une démo</PillButton>
+            <PillButton to="/signup">Demander une démo</PillButton>
           </div>
         </div>
       )}
@@ -695,7 +708,7 @@ function FinalCta() {
           Rendez chaque champ plus intelligent.
         </h2>
         <div className="mt-10 flex justify-center">
-          <PillButton href="#top">Demander une démo</PillButton>
+          <PillButton to="/signup">Demander une démo</PillButton>
         </div>
       </motion.div>
     </section>
