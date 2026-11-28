@@ -1,8 +1,13 @@
-import React from 'react'
+import { Outlet } from "react-router"
+import AdminLayout from "../../layout/AdminLayout"
+
+
 
 function Admin() {
   return (
-    <div>Admin</div>
+    <AdminLayout>
+        <Outlet/>
+    </AdminLayout>
   )
 }
 
