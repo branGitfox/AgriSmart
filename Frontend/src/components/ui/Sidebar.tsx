@@ -80,14 +80,10 @@ export default function Sidebar({
 
         <div className={`h-20 flex items-center ${collapsed ? 'justify-center px-2' : 'justify-between px-6'}`}>
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#15803d] to-[#064e2b] text-white grid place-items-center shrink-0 shadow-sm">
-              <Sprout size={19} />
-            </span>
-            {!collapsed && (
-              <span className="text-[23px] font-extrabold italic tracking-[-0.8px] text-[#15803d] whitespace-nowrap">
-                Agri<span className="text-[#064e2b]">Smart</span>
-              </span>
-            )}
+
+        
+                 <img src='/logo-agrismart.png' alt="Logo AgriSmart"/>
+   
           </div>
           <button
             type="button"
