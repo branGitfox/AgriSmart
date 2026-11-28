@@ -10,7 +10,7 @@ const router = createBrowserRouter([
     children:[
       {
         index:true,
-        element:<div>Admin</div>
+        // element:<div>Admin</div>
       }
     ]
   },
