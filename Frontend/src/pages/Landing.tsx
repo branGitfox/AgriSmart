@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import landscape from "../assets/landscape.webp";
 import irrigation from "../assets/irrigation.webp";
@@ -76,6 +76,119 @@ const TECH = [
   },
 ];
 
+
+/* ------------------------------------------------------------------ */
+/* ParticleNetwork — canvas animation (green network graph)           */
+/* ------------------------------------------------------------------ */
+interface Particle {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  r: number
+}
+
+function ParticleNetwork({
+  nodeCount = 22,
+  maxDist = 160,
+  className = "",
+}: {
+  nodeCount?: number
+  maxDist?: number
+  className?: string
+}) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const reduce = useReducedMotion()
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+
+    const W = canvas.offsetWidth
+    const H = canvas.offsetHeight
+    canvas.width = W
+    canvas.height = H
+
+    // Seed particles
+    const particles: Particle[] = Array.from({ length: nodeCount }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: 2 + Math.random() * 3,
+    }))
+
+    if (reduce) {
+      // Static render only
+      draw()
+      return
+    }
+
+    let raf = 0
+
+    function draw() {
+      if (!ctx || !canvas) return
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      // Draw edges
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x
+          const dy = particles[i].y - particles[j].y
+          const dist = Math.sqrt(dx * dx + dy * dy)
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.35
+            ctx.strokeStyle = `rgba(31,77,54,${alpha.toFixed(3)})`
+            ctx.lineWidth = 1
+            ctx.beginPath()
+            ctx.moveTo(particles[i].x, particles[i].y)
+            ctx.lineTo(particles[j].x, particles[j].y)
+            ctx.stroke()
+          }
+        }
+      }
+
+      // Draw nodes
+      for (const p of particles) {
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+        ctx.fillStyle = "rgba(198,242,107,0.75)"
+        ctx.fill()
+        // subtle glow ring
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.r + 2, 0, Math.PI * 2)
+        ctx.strokeStyle = "rgba(198,242,107,0.22)"
+        ctx.lineWidth = 1.5
+        ctx.stroke()
+      }
+    }
+
+    function step() {
+      for (const p of particles) {
+        p.x += p.vx
+        p.y += p.vy
+        if (p.x < 0 || p.x > W) p.vx *= -1
+        if (p.y < 0 || p.y > H) p.vy *= -1
+      }
+      draw()
+      raf = requestAnimationFrame(step)
+    }
+
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduce])
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className={`h-full w-full ${className}`}
+      aria-hidden
+    />
+  )
+}
 
 function Photo({
   src,
@@ -268,6 +381,21 @@ function Hero() {
       id="top"
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-white"
     >
+      {/* Particle network — left side */}
+      <div
+        className="pointer-events-none absolute left-0 top-0 hidden lg:block"
+        style={{ width: 400, height: 460, zIndex: 1 }}
+      >
+        <ParticleNetwork nodeCount={20} maxDist={150} />
+      </div>
+
+      {/* Particle network — right side */}
+      <div
+        className="pointer-events-none absolute right-0 top-0 hidden lg:block"
+        style={{ width: 400, height: 460, zIndex: 1 }}
+      >
+        <ParticleNetwork nodeCount={20} maxDist={150} />
+      </div>
       <div className="relative z-10 mx-auto flex w-full max-w-[1100px] flex-col items-center px-6 pt-[168px] text-center md:pt-[192px]">
         <motion.h1
           initial={reduce ? false : { opacity: 0, y: 10 }}
