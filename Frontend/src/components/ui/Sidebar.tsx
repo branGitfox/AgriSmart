@@ -1,20 +1,30 @@
-
 import { motion, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router'
 import {
-  LayoutGrid, Tractor, Sprout, Radio, Droplet, BellRing, History, Settings, LogOut, X,PanelLeftClose, PanelLeftOpen } from 'lucide-react'
-
-
-
+  LayoutGrid,
+  Tractor,
+  Sprout,
+  Radio,
+  Droplet,
+  BellRing,
+  History,
+  Settings,
+  LogOut,
+  X,
+  PanelLeftClose,
+  PanelLeftOpen,
+} from 'lucide-react'
 
 const NAV = [
-  { id: 'overview', label: "Vue d'ensemble", icon: LayoutGrid },
-  { id: 'farm', label: 'Mon exploitation', icon: Tractor },
-  { id: 'plots', label: 'Mes parcelles', icon: Sprout },
-  { id: 'data', label: 'Données & mesures', icon: Radio },
-  { id: 'reco', label: 'Recommandations', icon: Droplet },
-  { id: 'alerts', label: 'Alertes', icon: BellRing, badge: 2 },
-  { id: 'history', label: 'Historique', icon: History },
+  { id: 'overview', label: "Vue d'ensemble", icon: LayoutGrid, to: '/admin/' },
+  { id: 'farm', label: 'Mon exploitation', icon: Tractor, to: '/exploitation' },
+  { id: 'plots', label: 'Mes parcelles', icon: Sprout, to: '/parcelles' },
+  { id: 'data', label: 'Données & mesures', icon: Radio, to: '/donnees' },
+  { id: 'reco', label: 'Recommandations', icon: Droplet, to: '/recommandations' },
+  { id: 'alerts', label: 'Alertes', icon: BellRing, to: '/alertes', badge: 2 },
+  { id: 'history', label: 'Historique', icon: History, to: '/historique' },
 ]
+
 export default function Sidebar({
   active,
   onNav,
@@ -58,7 +68,6 @@ export default function Sidebar({
           collapsed ? 'lg:w-20' : 'lg:w-72'
         } w-72 ${open ? 'translate-x-0 shadow-2xl' : '-translate-x-full'} lg:translate-x-0 lg:shadow-none`}
       >
-        {/* Bouton de réduction bureau */}
         <button
           type="button"
           onClick={onToggleCollapse}
@@ -69,7 +78,6 @@ export default function Sidebar({
           {collapsed ? <PanelLeftOpen size={14} /> : <PanelLeftClose size={14} />}
         </button>
 
-        {/* Logo */}
         <div className={`h-20 flex items-center ${collapsed ? 'justify-center px-2' : 'justify-between px-6'}`}>
           <div className="flex items-center gap-2.5 overflow-hidden">
             <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#15803d] to-[#064e2b] text-white grid place-items-center shrink-0 shadow-sm">
@@ -91,13 +99,13 @@ export default function Sidebar({
           </button>
         </div>
 
-        {/* Navigation */}
         <nav className="px-3 pt-2 flex flex-col gap-1.5 flex-1 overflow-y-auto">
-          {NAV.map(({ id, label, icon: Icon, badge }) => {
+          {NAV.map(({ id, label, icon: Icon, to, badge }) => {
             const isActive = active === id
             return (
-              <button
+              <Link
                 key={id}
+                to={to}
                 title={collapsed ? label : undefined}
                 className={itemClass(isActive)}
                 onClick={() => {
@@ -106,9 +114,7 @@ export default function Sidebar({
                 }}
               >
                 {isActive && (
-                  <span
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#064e2b] to-[#0b6639] shadow-[0_4px_12px_rgba(6,78,43,0.22)] -z-10"
-                  />
+                  <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#064e2b] to-[#0b6639] shadow-[0_4px_12px_rgba(6,78,43,0.22)] -z-10" />
                 )}
                 <Icon size={18} className="shrink-0" />
                 {!collapsed && <span className="truncate">{label}</span>}
@@ -121,14 +127,14 @@ export default function Sidebar({
                     </span>
                   )
                 ) : null}
-              </button>
+              </Link>
             )
           })}
         </nav>
 
-        {/* Pied de sidebar */}
         <div className="mt-auto bg-[#f8faf8] border-t border-[#064e2b]/6 px-3 pt-3 pb-4 flex flex-col gap-1.5">
-          <button
+          <Link
+            to="/parametres"
             title={collapsed ? 'Paramètres' : undefined}
             className={itemClass(active === 'settings')}
             onClick={() => {
@@ -137,13 +143,11 @@ export default function Sidebar({
             }}
           >
             {active === 'settings' && (
-              <span
-                className="absolute inset-0 rounded-xl bg-linear-to-r from-[#064e2b] to-[#0b6639] -z-10"
-              />
+              <span className="absolute inset-0 rounded-xl bg-linear-to-r from-[#064e2b] to-[#0b6639] -z-10" />
             )}
             <Settings size={18} className="shrink-0" />
             {!collapsed && <span>Paramètres</span>}
-          </button>
+          </Link>
 
           <div
             title={collapsed ? 'Ravomanana B.F — Exploitation Agropastorale de Mouila' : undefined}
@@ -165,6 +169,7 @@ export default function Sidebar({
           </div>
 
           <button
+            type="button"
             title={collapsed ? 'Déconnexion' : undefined}
             className={itemClass(false)}
             onClick={onLogout}
