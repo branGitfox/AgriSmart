@@ -2,7 +2,7 @@
 <p align="center"><img src="/Frontend/public/landing.png">
 <p>Une plateforme intelligente d'agriculture de précision pour l'optimisation de l'irrigation et des rendements agricoles</p>
 
-# Architercture
+# Architecture
 
 ## Frontend
 <ul>
