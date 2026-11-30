@@ -6,6 +6,7 @@ import Admin from "./pages/admin/Admin"
 import Overview from "./pages/admin/Overview"
 import Exploitation from "./pages/admin/Exploitation"
 import Plot from "./pages/admin/Plot"
+import Data from "./pages/admin/Data"
 import NotFound from "./components/ui/NotFound"
 
 const router = createBrowserRouter([
@@ -24,6 +25,10 @@ const router = createBrowserRouter([
       {
         path: "parcelles",
         element: <Plot />,
+      },
+      {
+        path: "donnees",
+        element: <Data />,
       },
     ],
   },
