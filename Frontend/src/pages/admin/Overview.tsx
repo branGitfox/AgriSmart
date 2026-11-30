@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle2 } from 'lucide-react'
 import { INITIAL_PARCELS, type ParcelItem, type PeriodKey } from '../../components/ui/agriShared'
+import axios from 'axios'
 import {
   FertilizerCard,
   HealthAndZones,
@@ -52,6 +53,27 @@ export default function Overview({ onAllReco }: { onAllReco?: () => void }) {
     showToast(`Parcelle ${id} supprimée de la carte.`)
   }
 
+  const [meteoData, setMeteoData] = useState<MeteoResponse>({ current: {
+    time: "2026-11-30T09:15",
+    interval: 900,
+    temperature_2m: 13.8,
+    wind_speed_10m: 3.4,
+    relative_humidity_2m:12
+  }
+  })
+
+const getMeteoData = async (lat: number, long: number) => {
+        try{
+            await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&current=temperature_2m,wind_speed_10m,relative_humidity_2m`)
+            .then(({data}) => setMeteoData(data))
+        }catch(err){
+            console.log("Erreur lors de la recuperation des données")
+        }
+}
+  
+useEffect(() => {
+  getMeteoData(33.5731104, -7.5898434)
+}, [])
   return (
     <main className="px-4 md:px-6 pt-5 md:pt-6 pb-10">
       {/* Toast notification fluide */}
@@ -84,7 +106,7 @@ export default function Overview({ onAllReco }: { onAllReco?: () => void }) {
       {/* Grille principale : Climat/Capteurs/Graphique à gauche + Carte Satellite/IA à droite */}
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,544fr)_minmax(0,384fr)] gap-4 items-stretch mb-6">
         <div className="flex flex-col gap-4 min-w-0">
-          <WeatherCard />
+          <WeatherCard current={meteoData.current} />
           <HealthAndZones />
           <NutrientsCard />
           <IrrigationControls

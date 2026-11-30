@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+
 import {
    Droplet, FlaskConical, LayoutGrid, Leaf, Maximize, RefreshCw, Scan, Sun, Target, Thermometer, Wind,
 } from 'lucide-react'
@@ -19,6 +20,8 @@ export function OverviewTopBar({
   loading: boolean
   onRefresh: () => void
 }) {
+
+
   return (
     <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
       <div>
@@ -80,7 +83,7 @@ export function KpiGrid({ parcels }: { parcels: ParcelItem[] }) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-      <KpiCard
+      <KpiCard  
         label="Parcelles actives"
         icon={LayoutGrid}
         delay={0}
@@ -159,7 +162,7 @@ export function KpiGrid({ parcels }: { parcels: ParcelItem[] }) {
   )
 }
 
-export function WeatherCard() {
+export function WeatherCard({current}:MeteoResponse) {
   return (
     <section className={`${CARD} p-6 grid grid-cols-1 md:grid-cols-[1fr_224px] gap-4 items-center min-h-[172px]`}>
       <div>
@@ -167,13 +170,19 @@ export function WeatherCard() {
         <div className="flex items-center gap-4">
           <span className="relative w-16 h-16 rounded-2xl grid place-items-center shrink-0 ">
           
-            <img src={dynamicWeatherIcon(20, 23, 78)} alt="weather icon" />
+            <img src={dynamicWeatherIcon(current.temperature_2m, current.wind_speed_10m, current.relative_humidity_2m)} alt="weather icon" />
           
           </span>
           <div>
-            <div className="text-[32px] font-semibold leading-9 tracking-[-1px]">
-              24 <small className="text-[20px] font-normal tracking-normal text-[#374740]">Mai 2024</small>
-            </div>
+              <div className="text-[32px] font-semibold leading-9 tracking-[-1px]">
+        {new Date(current.time).toLocaleDateString("fr-FR", { day: "2-digit" })}
+        <small className="text-[20px] font-normal tracking-normal text-[#374740]">
+          {" "}{new Date(current.time).toLocaleDateString("fr-FR", {
+            month: "long",
+            year: "numeric"
+          })}
+        </small>
+      </div>
             <p className="m-0 text-sm text-[#4b5a52]">Mouila, Ngounié</p>
           </div>
         </div>
@@ -181,9 +190,9 @@ export function WeatherCard() {
       <div className="flex flex-col gap-2">
         {(
           [
-            [Thermometer, 'Température', '29 °C'],
-            [Wind, 'Vent', '3 m/s'],
-            [Droplet, 'Humidité', '78 %'],
+            [Thermometer, 'Température', current.temperature_2m+' °C'],
+            [Wind, 'Vent', current.wind_speed_10m+' m/s'],
+            [Droplet, 'Humidité', current.relative_humidity_2m+' %'],
           ] as const
         ).map(([Ic, l, v]) => (
           <div key={l} className="flex items-center gap-2.5 h-9 px-3.5 rounded-xl bg-[#f2f7f4] text-[13px]">
