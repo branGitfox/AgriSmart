@@ -4,6 +4,7 @@ import {
 } from 'lucide-react'
 import { CARD, FERT_COLORS, type ParcelItem, type PeriodKey } from './agriShared'
 import { KpiCard, Pill, Toggle } from './UiPrimitives'
+import { dynamicWeatherIcon } from '../../helpers/meteo.helper'
 
 export function OverviewTopBar({
   sync,
@@ -164,9 +165,10 @@ export function WeatherCard() {
       <div>
         <h3 className="m-0 mb-4 text-xl font-semibold text-[#132a1e]">Partiellement nuageux</h3>
         <div className="flex items-center gap-4">
-          <span className="relative w-16 h-16 rounded-2xl grid place-items-center shrink-0 bg-[#e6f4ea] text-[#15803d]">
-            <Sun size={30} />
-            <Cloud size={20} className="absolute -right-1 -bottom-1 bg-white rounded-full p-0.5 shadow-sm" />
+          <span className="relative w-16 h-16 rounded-2xl grid place-items-center shrink-0 ">
+          
+            <img src={dynamicWeatherIcon(20, 23, 78)} alt="weather icon" />
+          
           </span>
           <div>
             <div className="text-[32px] font-semibold leading-9 tracking-[-1px]">
