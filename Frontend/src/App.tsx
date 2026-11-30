@@ -5,6 +5,7 @@ import Signup from "./pages/Signup"
 import Admin from "./pages/admin/Admin"
 import Overview from "./pages/admin/Overview"
 import Exploitation from "./pages/admin/Exploitation"
+import Plot from "./pages/admin/Plot"
 import NotFound from "./components/ui/NotFound"
 
 const router = createBrowserRouter([
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
       {
         path: "exploitation",
         element: <Exploitation />,
+      },
+      {
+        path: "parcelles",
+        element: <Plot />,
       },
     ],
   },

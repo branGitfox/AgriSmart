@@ -18,7 +18,7 @@ import {
 const NAV = [
   { id: 'overview', label: "Vue d'ensemble", icon: LayoutGrid, to: '/admin/' },
   { id: 'farm', label: 'Mon exploitation', icon: Tractor, to: '/admin/exploitation' },
-  { id: 'plots', label: 'Mes parcelles', icon: Sprout, to: '/parcelles' },
+  { id: 'plots', label: 'Mes parcelles', icon: Sprout, to: '/admin/parcelles' },
   { id: 'data', label: 'Données & mesures', icon: Radio, to: '/donnees' },
   { id: 'reco', label: 'Recommandations', icon: Droplet, to: '/recommandations' },
   { id: 'alerts', label: 'Alertes', icon: BellRing, to: '/alertes', badge: 2 },
