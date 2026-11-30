@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import {
-  Cloud, Droplet, FlaskConical, LayoutGrid, Leaf, Maximize, RefreshCw, Scan, Sun, Target, Thermometer, Wind,
+   Droplet, FlaskConical, LayoutGrid, Leaf, Maximize, RefreshCw, Scan, Sun, Target, Thermometer, Wind,
 } from 'lucide-react'
 import { CARD, FERT_COLORS, type ParcelItem, type PeriodKey } from './agriShared'
 import { KpiCard, Pill, Toggle } from './UiPrimitives'
