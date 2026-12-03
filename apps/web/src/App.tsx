@@ -7,6 +7,7 @@ import Overview from "./pages/admin/Overview"
 import Exploitation from "./pages/admin/Exploitation"
 import Plot from "./pages/admin/Plot"
 import Data from "./pages/admin/Data"
+import RecommendationsPage from "./pages/admin/Recommendations"
 import NotFound from "./components/ui/NotFound"
 
 const router = createBrowserRouter([
@@ -29,6 +30,10 @@ const router = createBrowserRouter([
       {
         path: "donnees",
         element: <Data />,
+      },
+      {
+        path: "recommandations",
+        element: <RecommendationsPage />,
       },
     ],
   },

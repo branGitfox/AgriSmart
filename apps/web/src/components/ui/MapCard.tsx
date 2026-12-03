@@ -172,7 +172,7 @@ function MapCanvas({
           className: '',
           html: `<div style="width:26px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;border:1.5px solid rgba(255,255,255,0.85);box-shadow:0 2px 6px rgba(0,0,0,0.45);background:${
             isSelected ? '#ffffff' : palette.badge
-          };color:${isSelected ? '#064e2b' : '#ffffff'};transform:translate(-50%,-50%);">${p.id}</div>`,
+          };color:${isSelected ? '#161616' : '#ffffff'};transform:translate(-50%,-50%);">${p.id}</div>`,
         }),
       })
       badge.on('click', (e) => {
@@ -346,7 +346,7 @@ export default function MapCard({
         className={`overflow-hidden bg-[#1a241e] select-none transition-all duration-200 ${
           expanded
             ? 'fixed inset-3 sm:inset-6 md:inset-10 z-[70] rounded-2xl shadow-2xl border border-white/20'
-            : 'relative h-[360px] rounded-2xl shadow-[0_6px_20px_rgba(6,78,43,0.14)] border border-[#064e2b]/15'
+            : 'relative h-[360px] rounded-2xl shadow-[0_8px_32px_rgba(22,22,22,0.08)] border border-white/70'
         }`}
       >
         <MapCanvas
@@ -387,7 +387,7 @@ export default function MapCard({
                   initial={{ opacity: 0, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -6 }}
-                  className="absolute left-11 top-0 w-48 rounded-xl bg-white p-2 shadow-xl border border-[#064e2b]/10 text-xs font-medium text-[#1c2b24] flex flex-col gap-1"
+                  className="absolute left-11 top-0 w-48 rounded-xl glass-modal p-2 text-xs font-medium text-[#161616] flex flex-col gap-1"
                 >
                   <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#5b6b62]">
                     Calques satellite
@@ -398,7 +398,7 @@ export default function MapCard({
                       type="checkbox"
                       checked={showLabels}
                       onChange={(e) => setShowLabels(e.target.checked)}
-                      className="accent-[#064e2b]"
+                      className="accent-[#84cc16]"
                     />
                   </label>
                   <label className="flex items-center justify-between px-2 py-1.5 rounded-lg hover:bg-[#f2f7f4] cursor-pointer">
@@ -407,7 +407,7 @@ export default function MapCard({
                       type="checkbox"
                       checked={showSensors}
                       onChange={(e) => setShowSensors(e.target.checked)}
-                      className="accent-[#064e2b]"
+                      className="accent-[#84cc16]"
                     />
                   </label>
                 </motion.div>
@@ -461,10 +461,10 @@ export default function MapCard({
                 setPendingCoords(null)
               }
             }}
-            className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-xs font-semibold shadow-md transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs font-semibold shadow-md transition-all cursor-pointer ${
               drawMode
                 ? 'bg-[#dc2626] text-white hover:bg-[#b91c1c]'
-                : 'bg-[#064e2b] text-white hover:bg-[#0b6639]'
+                : 'btn-primary-glass'
             }`}
             title="Marquer une nouvelle parcelle sur la vue satellite"
           >
@@ -490,10 +490,10 @@ export default function MapCard({
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="absolute top-14 inset-x-14 mx-auto max-w-md rounded-xl bg-[#052e16]/90 backdrop-blur-md text-white px-3.5 py-2 text-xs flex flex-wrap items-center justify-between gap-2 border border-[#4ade80]/30 shadow-lg z-[500]"
+              className="absolute top-14 inset-x-14 mx-auto max-w-md rounded-2xl bg-[#161616]/85 backdrop-blur-md text-white px-3.5 py-2 text-xs flex flex-wrap items-center justify-between gap-2 border border-[var(--primary-border)] shadow-lg z-[500]"
             >
-              <span className="flex items-center gap-1.5 text-[#bbf7d0]">
-                <MapPin size={14} className="text-[#4ade80] shrink-0" />
+              <span className="flex items-center gap-1.5 text-[#ecfccb]">
+                <MapPin size={14} className="text-[var(--primary)] shrink-0" />
                 {draftCoords.length < 3
                   ? `Cliquez sur la carte satellite (${draftCoords.length}/3 pts)`
                   : `${draftCoords.length} points — cliquez sur P1 ou « Relier »`}
@@ -512,7 +512,7 @@ export default function MapCard({
                   <button
                     type="button"
                     onClick={finishDraft}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#22c55e] hover:bg-[#16a34a] text-[#052e16] text-[11px] font-bold cursor-pointer"
+                    className="btn-primary-glass inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer"
                   >
                     <Check size={12} /> Relier
                   </button>
@@ -530,11 +530,11 @@ export default function MapCard({
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              className="absolute inset-x-4 bottom-4 rounded-2xl p-4 bg-white/95 backdrop-blur-md text-[#1c2b24] shadow-2xl border border-[#064e2b]/15 z-[550]"
+              className="glass-modal absolute inset-x-4 bottom-4 rounded-2xl p-4 text-[#161616] z-[550]"
             >
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <h4 className="text-sm font-bold text-[#064e2b]">Nouvelle parcelle géolocalisée</h4>
+                  <h4 className="text-sm font-bold text-[#161616]">Nouvelle parcelle géolocalisée</h4>
                   <p className="text-[11px] text-[#4b5a52]">
                     Surface calculée : <b>{computeLatLngAreaHa(pendingCoords)}</b> · {pendingCoords.length} sommets reliés
                   </p>
@@ -554,7 +554,7 @@ export default function MapCard({
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Culture (ex: Cacao, Ananas...)"
-                  className="h-9 px-3 rounded-lg bg-[#f2f7f4] text-xs font-medium outline-none border border-transparent focus:border-[#064e2b]/30"
+                  className="glass-input h-9 px-3 rounded-xl text-xs font-medium outline-none"
                 />
                 <select
                   value={newSoil}
@@ -586,7 +586,7 @@ export default function MapCard({
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#064e2b] hover:bg-[#0b6639] text-white text-xs font-semibold cursor-pointer"
+                  className="btn-primary-glass inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
                 >
                   <Check size={14} /> Enregistrer la parcelle
                 </button>

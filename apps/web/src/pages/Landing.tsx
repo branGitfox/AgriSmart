@@ -7,7 +7,7 @@ import ctafield from "../assets/cta-field.webp";
 import {
   Activity,
   ArrowUpRight,
-  BrainCircuit,
+  LineChart,
   CloudSun,
   Droplets,
   Lightbulb,
@@ -25,7 +25,7 @@ const CTA_IMAGE = ctafield;
 
 const INK = "#161616";
 const LIME = "#c6f26b";
-const FOREST = "#1f4d36";
+const LIME_TEXT = "#4d7c0f";
 
 const NAV = [
   { label: "Plateforme", href: "#platform" },
@@ -70,7 +70,7 @@ const TECH = [
     text: "Les mesures arrivent sur votre tableau de bord en quelques minutes, où que soient vos champs.",
   },
   {
-    icon: BrainCircuit, 
+    icon: LineChart,
     title: "Analyse par IA",
     text: "Des modèles transforment les mesures brutes en tendances, alertes et conseils pratiques.",
   },
@@ -140,7 +140,7 @@ function ParticleNetwork({
           const dist = Math.sqrt(dx * dx + dy * dy)
           if (dist < maxDist) {
             const alpha = (1 - dist / maxDist) * 0.35
-            ctx.strokeStyle = `rgba(31,77,54,${alpha.toFixed(3)})`
+            ctx.strokeStyle = `rgba(101,163,13,${alpha.toFixed(3)})`
             ctx.lineWidth = 1
             ctx.beginPath()
             ctx.moveTo(particles[i].x, particles[i].y)
@@ -245,8 +245,7 @@ function PillButton({
     return (
       <Link
         to={to}
-        className="inline-flex h-11 items-center rounded-full px-6 text-[15px] font-semibold shadow-[0_6px_16px_rgba(120,170,30,0.30)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-        style={{ backgroundColor: LIME, color: INK }}
+        className="btn-primary-glass inline-flex h-11 items-center rounded-full px-6 text-[15px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         {children}
       </Link>
@@ -255,8 +254,7 @@ function PillButton({
   return (
     <a
       href={href}
-      className="inline-flex h-11 items-center rounded-full px-6 text-[15px] font-semibold shadow-[0_6px_16px_rgba(120,170,30,0.30)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-      style={{ backgroundColor: LIME, color: INK }}
+      className="btn-primary-glass inline-flex h-11 items-center rounded-full px-6 text-[15px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       {children}
     </a>
@@ -273,12 +271,12 @@ function ExploreButton({
   return (
     <a
       href={href}
-      className="group inline-flex items-center gap-5 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-[15px] font-semibold shadow-[0_6px_22px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(0,0,0,0.16)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:text-base"
+      className="glass-chip group inline-flex items-center gap-5 rounded-full py-2.5 pl-6 pr-2.5 text-[15px] font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:text-base"
       style={{ color: INK }}
     >
       {children}
       <span
-        className="flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45"
+        className="flex h-9 w-9 items-center justify-center rounded-full shadow-[0_4px_14px_var(--primary-glow)] transition-transform duration-300 group-hover:rotate-45"
         style={{ backgroundColor: LIME }}
         aria-hidden
       >
@@ -302,10 +300,10 @@ function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
-          ? "bg-white/95 shadow-[0_1px_0_rgba(0,0,0,0.05)] backdrop-blur-md"
-          : "bg-transparent"
+          ? "bg-white/70 border-b border-white/60 shadow-[0_8px_32px_rgba(22,22,22,0.06)] backdrop-blur-xl"
+          : "bg-white/25 backdrop-blur-sm"
       }`}
     >
       <div className="h-[2px] w-full" style={{ backgroundColor: INK }} />
@@ -518,10 +516,10 @@ function Platform() {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={VIEWPORT_ONCE}
         transition={{ duration: 0.8, delay: 0.1, ease: SCROLL_EASE }}
-        className="mx-auto mt-16 max-w-[1400px]"
+        className="mx-auto mt-16 max-w-[1400px] glass-panel p-2.5 rounded-[34px]"
       >
         <div
-          className="aspect-[16/8] w-full overflow-hidden rounded-[28px]"
+          className="aspect-[16/8] w-full overflow-hidden rounded-[26px]"
           style={{ backgroundColor: "#8a9a5b" }}
         >
           <Photo
@@ -538,8 +536,22 @@ function Solutions() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="solutions" className="bg-white px-6 pb-28 md:pb-40">
-      <div className="mx-auto max-w-[1100px]">
+    <section
+      id="solutions"
+      className="relative overflow-hidden px-6 py-20 pb-28 md:pb-36"
+      style={{ background: "linear-gradient(180deg, #ffffff 0%, #f5f9ee 100%)" }}
+    >
+      <div
+        className="pointer-events-none absolute -top-10 left-[12%] h-[360px] w-[360px] rounded-full blur-[110px] opacity-55"
+        style={{ background: "radial-gradient(circle, rgba(198,242,107,0.6) 0%, transparent 72%)" }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 right-[10%] h-[380px] w-[380px] rounded-full blur-[110px] opacity-45"
+        style={{ background: "radial-gradient(circle, rgba(198,242,107,0.5) 0%, transparent 72%)" }}
+        aria-hidden
+      />
+      <div className="relative z-10 mx-auto max-w-[1100px]">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -553,7 +565,7 @@ function Solutions() {
           </SectionTitle>
         </motion.div>
 
-        <div className="mt-20 grid gap-x-16 gap-y-14 md:grid-cols-2">
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
           {SOLUTIONS.map(({ icon: Icon, title, text }, idx) => (
             <motion.div
               key={title}
@@ -561,21 +573,21 @@ function Solutions() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.65, delay: idx * 0.08, ease: SCROLL_EASE }}
-              className="border-t border-black/10 pt-8"
+              className="glass-card rounded-[24px] p-7"
             >
-              <Icon
-                className="h-6 w-6"
-                strokeWidth={1.5}
-                style={{ color: FOREST }}
-                aria-hidden
-              />
+              <span
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--primary-border)]"
+                style={{ backgroundColor: "var(--primary-soft)", color: LIME_TEXT }}
+              >
+                <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden />
+              </span>
               <h3
-                className="mt-6 text-[22px] font-medium tracking-[-0.02em]"
+                className="mt-5 text-[21px] font-semibold tracking-[-0.02em]"
                 style={{ color: INK }}
               >
                 {title}
               </h3>
-              <p className="mt-3 max-w-[420px] text-[15px] leading-[1.6] text-neutral-600">
+              <p className="mt-2.5 max-w-[420px] text-[15px] leading-[1.6] text-neutral-600">
                 {text}
               </p>
             </motion.div>
@@ -590,8 +602,17 @@ function Technology() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="technology" className="bg-[#f6f7f4] px-6 py-28 md:py-40">
-      <div className="mx-auto max-w-[1100px]">
+    <section
+      id="technology"
+      className="relative overflow-hidden px-6 py-28 md:py-40"
+      style={{ background: "linear-gradient(135deg, #f4f8ed 0%, #eef5e3 50%, #f6f8f4 100%)" }}
+    >
+      <div
+        className="pointer-events-none absolute top-10 right-[15%] h-[400px] w-[400px] rounded-full blur-[120px] opacity-55"
+        style={{ background: "radial-gradient(circle, rgba(198,242,107,0.65) 0%, transparent 72%)" }}
+        aria-hidden
+      />
+      <div className="relative z-10 mx-auto max-w-[1100px]">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -602,7 +623,7 @@ function Technology() {
             Du sol à votre écran, en quelques minutes.
           </SectionTitle>
         </motion.div>
-        <div className="mt-20 grid gap-12 md:grid-cols-3">
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
           {TECH.map(({ icon: Icon, title, text }, idx) => (
             <motion.div
               key={title}
@@ -610,25 +631,26 @@ function Technology() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_ONCE}
               transition={{ duration: 0.65, delay: idx * 0.1, ease: SCROLL_EASE }}
+              className="glass-card rounded-[24px] p-7"
             >
               <span
-                className="flex h-11 w-11 items-center justify-center rounded-full"
+                className="flex h-12 w-12 items-center justify-center rounded-full shadow-[0_6px_18px_var(--primary-glow)]"
                 style={{ backgroundColor: LIME }}
                 aria-hidden
               >
                 <Icon
                   className="h-5 w-5"
-                  strokeWidth={1.6}
+                  strokeWidth={1.8}
                   style={{ color: INK }}
                 />
               </span>
               <h3
-                className="mt-6 text-[20px] font-medium tracking-[-0.02em]"
+                className="mt-6 text-[20px] font-semibold tracking-[-0.02em]"
                 style={{ color: INK }}
               >
                 {title}
               </h3>
-              <p className="mt-3 text-[15px] leading-[1.6] text-neutral-500">
+              <p className="mt-3 text-[15px] leading-[1.6] text-neutral-600">
                 {text}
               </p>
             </motion.div>

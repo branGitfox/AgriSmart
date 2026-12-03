@@ -196,9 +196,9 @@ export default function Data() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
-            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#064e2b] text-white text-xs font-semibold shadow-xl border border-white/15"
+            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-[#161616] text-xs font-semibold shadow-xl border border-white/15"
           >
-            <CheckCircle2 size={16} className="text-[#4ade80] shrink-0" />
+            <CheckCircle2 size={16} className="text-[var(--primary-text)] shrink-0" />
             <span>{toast}</span>
           </motion.div>
         )}
@@ -208,14 +208,14 @@ export default function Data() {
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-6">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl md:text-[28px] font-bold tracking-tight text-[#1c2b24]">
+            <h1 className="text-2xl md:text-[28px] font-bold tracking-tight text-[#161616]">
               Données &amp; mesures
             </h1>
             <Pill tone="green">
               <Radio size={11} /> Flux LoRaWAN actif
             </Pill>
           </div>
-          <p className="text-sm text-[#4b5a52] mt-1">
+          <p className="text-sm text-[#4b5563] mt-1">
             Télémétrie capacitive des sols, paramètres physico-chimiques et évapotranspiration
           </p>
         </div>
@@ -225,7 +225,7 @@ export default function Data() {
             value={parcelFilter}
             onChange={(e) => setParcelFilter(e.target.value)}
             aria-label="Filtrer par parcelle"
-            className="h-10 px-3.5 rounded-xl bg-white border border-[#064e2b]/12 text-[13px] font-semibold text-[#1c2b24] outline-none focus:border-[#064e2b] cursor-pointer"
+            className="h-10 px-3.5 rounded-xl bg-white border border-white/75 text-[13px] font-semibold text-[#161616] outline-none focus:border-[var(--primary-border)] cursor-pointer"
           >
             <option value="all">Toutes les parcelles</option>
             {INITIAL_PARCELS.map((p) => (
@@ -235,14 +235,14 @@ export default function Data() {
             ))}
           </select>
 
-          <div className="inline-flex items-center p-1 rounded-xl bg-white border border-[#064e2b]/10">
+          <div className="inline-flex items-center p-1 rounded-xl bg-white border border-white/75">
             {(['24h', '7 jours', '30 jours'] as PeriodKey[]).map((p) => (
               <button
                 key={p}
                 type="button"
                 onClick={() => setPeriod(p)}
                 className={`h-8 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                  period === p ? 'bg-[#064e2b] text-white' : 'text-[#374740] hover:bg-[#e8f7ec]'
+                  period === p ? 'bg-[var(--primary)] text-[#161616]' : 'text-[#374151] hover:bg-[var(--primary-soft)]'
                 }`}
               >
                 {p}
@@ -253,7 +253,7 @@ export default function Data() {
           <button
             type="button"
             onClick={handleRefresh}
-            className="h-10 px-3.5 rounded-xl bg-white border border-[#064e2b]/12 text-[13px] font-semibold text-[#064e2b] hover:bg-[#e8f7ec] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="h-10 px-3.5 rounded-xl bg-white border border-white/75 text-[13px] font-semibold text-[var(--primary-text)] hover:bg-[var(--primary-soft)] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
             <span className="hidden sm:inline">Actualiser</span>
@@ -262,7 +262,7 @@ export default function Data() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="h-10 px-4 rounded-xl bg-[#064e2b] text-white text-[13px] font-semibold hover:bg-[#0b6639] inline-flex items-center gap-1.5 shadow-[0_4px_12px_rgba(6,78,43,0.2)] transition-colors cursor-pointer"
+            className="h-10 px-4 rounded-xl bg-[var(--primary)] text-[#161616] text-[13px] font-semibold hover:bg-[var(--primary-hover)] inline-flex items-center gap-1.5 shadow-[0_8px_24px_var(--primary-glow)] transition-colors cursor-pointer"
           >
             <Download size={14} />
             <span>Exporter CSV</span>
@@ -274,52 +274,52 @@ export default function Data() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
         <div className={`${CARD} p-4`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5a52]">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5563]">
               Humidité sol
             </span>
             <Droplets size={17} className="text-[#0c4a7a]" />
           </div>
-          <p className="text-2xl font-bold text-[#1c2b24] mt-2">{avgHum} %</p>
-          <p className="text-[11px] text-[#15803d] font-semibold mt-1 inline-flex items-center gap-0.5">
+          <p className="text-2xl font-bold text-[#161616] mt-2">{avgHum} %</p>
+          <p className="text-[11px] text-[var(--primary-text)] font-semibold mt-1 inline-flex items-center gap-0.5">
             <ArrowUpRight size={12} /> +2,4 % vs {period}
           </p>
         </div>
 
         <div className={`${CARD} p-4`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5a52]">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5563]">
               Temp. sol (20 cm)
             </span>
             <Thermometer size={17} className="text-[#b45309]" />
           </div>
-          <p className="text-2xl font-bold text-[#1c2b24] mt-2">26,2 °C</p>
-          <p className="text-[11px] text-[#4b5a52] font-medium mt-1 inline-flex items-center gap-0.5">
-            <ArrowDownRight size={12} className="text-[#15803d]" /> -0,6 °C ce matin
+          <p className="text-2xl font-bold text-[#161616] mt-2">26,2 °C</p>
+          <p className="text-[11px] text-[#4b5563] font-medium mt-1 inline-flex items-center gap-0.5">
+            <ArrowDownRight size={12} className="text-[var(--primary-text)]" /> -0,6 °C ce matin
           </p>
         </div>
 
         <div className={`${CARD} p-4`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5a52]">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5563]">
               pH moyen
             </span>
-            <FlaskConical size={17} className="text-[#064e2b]" />
+            <FlaskConical size={17} className="text-[var(--primary-text)]" />
           </div>
-          <p className="text-2xl font-bold text-[#1c2b24] mt-2">6,25</p>
-          <p className="text-[11px] text-[#15803d] font-semibold mt-1">
+          <p className="text-2xl font-bold text-[#161616] mt-2">6,25</p>
+          <p className="text-[11px] text-[var(--primary-text)] font-semibold mt-1">
             Plage optimale (6,0 – 7,0)
           </p>
         </div>
 
         <div className={`${CARD} p-4`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5a52]">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5563]">
               Conductivité EC
             </span>
-            <Zap size={17} className="text-[#15803d]" />
+            <Zap size={17} className="text-[var(--primary-text)]" />
           </div>
-          <p className="text-2xl font-bold text-[#1c2b24] mt-2">1,42 mS/cm</p>
-          <p className="text-[11px] text-[#4b5a52] font-medium mt-1">
+          <p className="text-2xl font-bold text-[#161616] mt-2">1,42 mS/cm</p>
+          <p className="text-[11px] text-[#4b5563] font-medium mt-1">
             Minéralisation équilibrée
           </p>
         </div>
@@ -337,10 +337,10 @@ export default function Data() {
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h3 className="m-0 text-xl font-semibold leading-snug text-[#132a1e]">
+              <h3 className="m-0 text-xl font-semibold leading-snug text-[#161616]">
                 Température du sol &amp; Évapotranspiration
               </h3>
-              <p className="mt-1 text-[13px] text-[#4b5a52]">
+              <p className="mt-1 text-[13px] text-[#4b5563]">
                 Suivi thermique racinaire (°C) et perte hydrique estimée ET0 (mm/j)
               </p>
             </div>
@@ -348,8 +348,8 @@ export default function Data() {
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fef3c7] text-[#92400e]">
                 <span className="w-2 h-2 rounded-full bg-[#d97706]" /> Temp. sol
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#e8f7ec] text-[#064e2b]">
-                <span className="w-2 h-2 rounded-full bg-[#15803d]" /> ET0
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--primary-soft)] text-[var(--primary-text)]">
+                <span className="w-2 h-2 rounded-full bg-[#65a30d]" /> ET0
               </span>
             </div>
           </div>
@@ -380,7 +380,7 @@ export default function Data() {
                 <Area
                   type="monotone"
                   dataKey="et0"
-                  stroke="#15803d"
+                  stroke="#65a30d"
                   strokeWidth={2}
                   fill="transparent"
                 />
@@ -394,10 +394,10 @@ export default function Data() {
       <section className={`${CARD} p-5 md:p-6 mb-6`}>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
-            <h2 className="text-base font-bold text-[#1c2b24]">
+            <h2 className="text-base font-bold text-[#161616]">
               Profil physico-chimique par parcelle (NPK · pH · EC)
             </h2>
-            <p className="text-xs text-[#4b5a52] mt-0.5">
+            <p className="text-xs text-[#4b5563] mt-0.5">
               Concentrations mesurées en mg/kg et équilibre acido-basique
             </p>
           </div>
@@ -407,30 +407,30 @@ export default function Data() {
           {filteredChemistry.map((c) => (
             <div
               key={c.id}
-              className="p-4 rounded-xl border border-[#064e2b]/[0.08] bg-[#fafdfb]"
+              className="p-4 rounded-xl border border-white/70 bg-white/55"
             >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-7 h-7 rounded-lg bg-[#064e2b] text-white text-xs font-bold grid place-items-center shrink-0">
+                  <span className="w-7 h-7 rounded-lg bg-[var(--primary)] text-[#161616] text-xs font-bold grid place-items-center shrink-0">
                     {c.id}
                   </span>
-                  <span className="text-sm font-bold text-[#1c2b24] truncate">{c.name}</span>
+                  <span className="text-sm font-bold text-[#161616] truncate">{c.name}</span>
                 </div>
                 <Pill tone={c.tone}>pH {c.ph}</Pill>
               </div>
 
               <div className="flex flex-col gap-2 text-xs">
                 {[
-                  { label: 'Azote (N)', val: c.n, color: '#15803d' },
+                  { label: 'Azote (N)', val: c.n, color: '#65a30d' },
                   { label: 'Phosphore (P)', val: c.p, color: '#0284c7' },
                   { label: 'Potassium (K)', val: c.k, color: '#d97706' },
                 ].map((n) => (
                   <div key={n.label}>
                     <div className="flex justify-between text-[11px] mb-1">
-                      <span className="text-[#4b5a52] font-medium">{n.label}</span>
-                      <span className="font-bold text-[#1c2b24]">{n.val} mg/kg</span>
+                      <span className="text-[#4b5563] font-medium">{n.label}</span>
+                      <span className="font-bold text-[#161616]">{n.val} mg/kg</span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-[#e6efe9] overflow-hidden">
+                    <div className="h-1.5 rounded-full bg-black/8 overflow-hidden">
                       <div
                         className="h-full rounded-full"
                         style={{ width: `${Math.min(100, n.val)}%`, backgroundColor: n.color }}
@@ -440,7 +440,7 @@ export default function Data() {
                 ))}
               </div>
 
-              <div className="mt-3 pt-2.5 border-t border-[#064e2b]/[0.07] flex items-center justify-between text-[11px] text-[#4b5a52]">
+              <div className="mt-3 pt-2.5 border-t border-white/70 flex items-center justify-between text-[11px] text-[#4b5563]">
                 <span>EC : {c.ec} mS/cm</span>
                 <span>Sol : {c.temp}</span>
               </div>
@@ -453,26 +453,26 @@ export default function Data() {
       <section className={`${CARD} p-5 md:p-6`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
           <div>
-            <h2 className="text-base font-bold text-[#1c2b24]">Journal des relevés capteurs</h2>
-            <p className="text-xs text-[#4b5a52] mt-0.5">
+            <h2 className="text-base font-bold text-[#161616]">Journal des relevés capteurs</h2>
+            <p className="text-xs text-[#4b5563] mt-0.5">
               Historique horodaté des dernières trames reçues
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-            <label className="flex items-center gap-2 h-9 px-3 rounded-xl bg-[#f2f7f4] border border-transparent focus-within:border-[#064e2b]/25 sm:w-56">
-              <Search size={14} className="text-[#4b5a52] shrink-0" />
+            <label className="flex items-center gap-2 h-9 px-3 rounded-xl bg-white/60 border border-transparent focus-within:border-[var(--primary-border)] sm:w-56">
+              <Search size={14} className="text-[#4b5563] shrink-0" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filtrer sonde, mesure..."
-                className="w-full bg-transparent outline-none text-xs text-[#1c2b24]"
+                className="w-full bg-transparent outline-none text-xs text-[#161616]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="text-[#4b5a52] cursor-pointer"
+                  className="text-[#4b5563] cursor-pointer"
                 >
                   <X size={13} />
                 </button>
@@ -487,8 +487,8 @@ export default function Data() {
                   onClick={() => setTypeFilter(f.id)}
                   className={`h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     typeFilter === f.id
-                      ? 'bg-[#064e2b] text-white'
-                      : 'bg-[#f4f8f5] text-[#374740] hover:bg-[#e8f7ec]'
+                      ? 'bg-[var(--primary)] text-[#161616]'
+                      : 'bg-white/55 text-[#374151] hover:bg-[var(--primary-soft)]'
                   }`}
                 >
                   {f.label}
@@ -501,7 +501,7 @@ export default function Data() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-left">
             <thead>
-              <tr className="bg-[#f2f7f4] text-[11px] font-semibold uppercase tracking-wide text-[#36413b]">
+              <tr className="bg-white/60 text-[11px] font-semibold uppercase tracking-wide text-[#36413b]">
                 <th className="px-4 py-3 rounded-l-xl">ID / Capteur</th>
                 <th className="px-4 py-3">Parcelle</th>
                 <th className="px-4 py-3">Paramètre</th>
@@ -511,30 +511,30 @@ export default function Data() {
                 <th className="px-4 py-3 rounded-r-xl">Horodatage</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#064e2b]/[0.06] text-[13px]">
+            <tbody className="divide-y divide-black/[0.06] text-[13px]">
               {filteredReadings.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-xs text-[#4b5a52]">
+                  <td colSpan={7} className="px-4 py-8 text-center text-xs text-[#4b5563]">
                     Aucun relevé ne correspond aux filtres sélectionnés.
                   </td>
                 </tr>
               ) : (
                 filteredReadings.map((r) => (
-                  <tr key={r.id} className="hover:bg-[#f7fbf8] transition-colors">
+                  <tr key={r.id} className="hover:bg-white/55 transition-colors">
                     <td className="px-4 py-3.5">
-                      <span className="font-bold text-[#064e2b]">{r.id}</span>
-                      <span className="block text-[11px] text-[#4b5a52]">{r.sensor}</span>
+                      <span className="font-bold text-[var(--primary-text)]">{r.id}</span>
+                      <span className="block text-[11px] text-[#4b5563]">{r.sensor}</span>
                     </td>
-                    <td className="px-4 py-3.5 font-medium text-[#1c2b24]">
+                    <td className="px-4 py-3.5 font-medium text-[#161616]">
                       {r.parcelId} · {r.parcelName}
                     </td>
-                    <td className="px-4 py-3.5 text-[#374740]">{r.label}</td>
-                    <td className="px-4 py-3.5 font-bold text-[#1c2b24]">{r.value}</td>
-                    <td className="px-4 py-3.5 text-xs text-[#4b5a52]">{r.threshold}</td>
+                    <td className="px-4 py-3.5 text-[#374151]">{r.label}</td>
+                    <td className="px-4 py-3.5 font-bold text-[#161616]">{r.value}</td>
+                    <td className="px-4 py-3.5 text-xs text-[#4b5563]">{r.threshold}</td>
                     <td className="px-4 py-3.5">
                       <Pill tone={r.tone}>{r.status}</Pill>
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#4b5a52]">{r.time}</td>
+                    <td className="px-4 py-3.5 text-xs text-[#4b5563]">{r.time}</td>
                   </tr>
                 ))
               )}

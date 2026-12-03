@@ -83,9 +83,9 @@ useEffect(() => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
-            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#064e2b] text-white text-xs font-semibold shadow-xl border border-white/15"
+            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-[#161616] text-xs font-semibold shadow-xl border border-white/15"
           >
-            <CheckCircle2 size={16} className="text-[#4ade80] shrink-0" />
+            <CheckCircle2 size={16} className="text-[var(--primary-text)] shrink-0" />
             <span>{toast}</span>
           </motion.div>
         )}

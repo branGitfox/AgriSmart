@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 
 import {
-   Droplet, FlaskConical, LayoutGrid, Leaf, Maximize, RefreshCw, Scan, Target, Thermometer, Wind,
+   Droplet, FlaskConical, LayoutGrid, Lightbulb, Maximize, RefreshCw, Scan, Target, Thermometer, Wind,
 } from 'lucide-react'
 import { CARD, FERT_COLORS, type ParcelItem, type PeriodKey } from './agriShared'
 import { KpiCard, Pill, Toggle } from './UiPrimitives'
@@ -25,39 +25,39 @@ export function OverviewTopBar({
   return (
     <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
       <div>
-        <h1 className="m-0 mb-2 text-2xl md:text-[28px] font-semibold tracking-[-0.5px] leading-snug text-[#132a1e]">
+        <h1 className="m-0 mb-2 text-2xl md:text-[28px] font-bold tracking-[-0.03em] leading-snug text-[#161616]">
           Vue d&apos;ensemble agro-climatique
         </h1>
         <div className="flex flex-wrap items-center gap-2 mb-1.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#dff1e4] text-[#064e2b]">
-            <span className="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--primary-soft-strong)] text-[var(--primary-text)] border border-[var(--primary-border)]">
+            <span className="w-2 h-2 rounded-full bg-[#65a30d] animate-pulse" />
             Télémétrie capteurs en direct
           </span>
           <span className="text-sm text-[#4b5a52]">
             Exploitation Kango-Mouila &nbsp;•&nbsp; Région de la Ngounié, Gabon
           </span>
         </div>
-        <p className="m-0 text-xs font-medium text-[#15803d]">
+        <p className="m-0 text-xs font-semibold text-[var(--primary-text)]">
           Dernière synchro télémétrique : {sync}
         </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3 mt-1 w-full sm:w-auto">
-        <div className="relative flex p-1 rounded-xl bg-[#e1efe5]">
+        <div className="relative flex p-1 rounded-full glass-chip">
           {(['24h', '7 jours', '30 jours'] as PeriodKey[]).map((p) => (
             <button
               key={p}
               type="button"
               onClick={() => onPeriodChange(p)}
-              className={`relative z-10 px-3.5 h-8 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                period === p ? 'font-semibold text-[#064e2b]' : 'font-medium text-[#4b5a52] hover:text-[#1c2b24]'
+              className={`relative z-10 px-3.5 h-8 rounded-full text-[13px] transition-colors cursor-pointer ${
+                period === p ? 'font-semibold text-[#161616]' : 'font-medium text-[#4b5a52] hover:text-[#161616]'
               }`}
             >
               {period === p && (
                 <motion.span
                   layoutId="period-pill"
                   transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                  className="absolute inset-0 bg-white rounded-lg shadow-sm -z-10"
+                  className="absolute inset-0 bg-[var(--primary)] rounded-full shadow-[0_2px_10px_var(--primary-glow)] -z-10"
                 />
               )}
               {p}
@@ -69,7 +69,7 @@ export function OverviewTopBar({
           type="button"
           onClick={onRefresh}
           disabled={loading}
-          className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#064e2b] hover:bg-[#04391f] text-white text-sm font-semibold shadow-sm transition-all cursor-pointer active:scale-95 disabled:opacity-80 disabled:cursor-progress"
+          className="btn-primary-glass inline-flex items-center gap-2 h-10 px-4 rounded-full text-sm font-semibold cursor-pointer active:scale-95 disabled:opacity-80 disabled:cursor-progress"
         >
           <RefreshCw size={15} className={loading ? 'animate-spin' : ''} /> Actualiser les mesures
         </button>
@@ -90,11 +90,11 @@ export function KpiGrid({ parcels }: { parcels: ParcelItem[] }) {
         foot={
           <div className={footRow}>
             <b className="font-medium">Sous télémétrie LoRaWAN</b>
-            <b className="font-medium text-[#15803d]">100% connectées</b>
+            <b className="font-semibold text-[var(--primary-text)]">100% connectées</b>
           </div>
         }
       >
-        <div className="flex items-center gap-2 text-[32px] font-bold leading-10 tracking-[-1px] text-[#064e2b]">
+        <div className="flex items-center gap-2 text-[32px] font-bold leading-10 tracking-[-1px] text-[#161616]">
           {String(parcels.length + 4).padStart(2, '0')} <Pill tone="green">+1 ce mois</Pill>
         </div>
       </KpiCard>
@@ -121,22 +121,22 @@ export function KpiGrid({ parcels }: { parcels: ParcelItem[] }) {
         delay={0.1}
         foot={
           <>
-            <div className="h-1.5 my-1.5 rounded-full overflow-hidden bg-[#e5ebe7]">
+            <div className="h-1.5 my-1.5 rounded-full overflow-hidden bg-black/8">
               <motion.i
                 initial={{ width: 0 }}
                 animate={{ width: '42%' }}
                 transition={{ duration: 0.7, ease: 'easeOut' }}
-                className="block h-full rounded-full bg-[#15803d]"
+                className="block h-full rounded-full bg-[#65a30d]"
               />
             </div>
             <div className="flex justify-between gap-2 text-[11px] font-semibold text-[#4b5a52]">
               <span>Seuil critique 30%</span>
-              <span className="text-[#15803d]">Optimum 45-60%</span>
+              <span className="text-[var(--primary-text)]">Optimum 45-60%</span>
             </div>
           </>
         }
       >
-        <div className="flex items-baseline gap-1.5 text-[32px] font-bold leading-10 tracking-[-1px] text-[#064e2b]">
+        <div className="flex items-baseline gap-1.5 text-[32px] font-bold leading-10 tracking-[-1px] text-[#161616]">
           42 <small className="text-lg font-medium tracking-normal text-[#4b5a52]">%</small>
           <span className="text-[11px] font-semibold tracking-normal text-[#374740]">/ Cible 50%</span>
         </div>
@@ -166,7 +166,7 @@ export function WeatherCard({current}:MeteoResponse) {
   return (
     <section className={`${CARD} p-6 grid grid-cols-1 md:grid-cols-[1fr_224px] gap-4 items-center min-h-[172px]`}>
       <div>
-        <h3 className="m-0 mb-4 text-xl font-semibold text-[#132a1e]">Partiellement nuageux</h3>
+        <h3 className="m-0 mb-4 text-xl font-semibold text-[#161616]">Partiellement nuageux</h3>
         <div className="flex items-center gap-4">
           <span className="relative w-16 h-16 rounded-2xl grid place-items-center shrink-0 ">
           
@@ -195,8 +195,8 @@ export function WeatherCard({current}:MeteoResponse) {
             [Droplet, 'Humidité', current.relative_humidity_2m+' %'],
           ] as const
         ).map(([Ic, l, v]) => (
-          <div key={l} className="flex items-center gap-2.5 h-9 px-3.5 rounded-xl bg-[#f2f7f4] text-[13px]">
-            <Ic size={14} className="text-[#0c4a7a]" /> {l} <b className="ml-auto text-sm font-semibold">{v}</b>
+          <div key={l} className="flex items-center gap-2.5 h-9 px-3.5 rounded-xl bg-white/55 border border-white/70 text-[13px]">
+            <Ic size={14} className="text-[#0284c7]" /> {l} <b className="ml-auto text-sm font-semibold kpi-num">{v}</b>
           </div>
         ))}
       </div>
@@ -208,27 +208,27 @@ export function HealthAndZones() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div className={`${CARD} p-5 min-h-[132px] flex flex-col justify-between`}>
-        <div className="flex items-center gap-2.5 text-[15px] font-semibold text-[#132a1e]">
-          <span className="w-8 h-8 rounded-lg grid place-items-center bg-[#e6f4ea] text-[#15803d]">
-            <Leaf size={16} />
+        <div className="flex items-center gap-2.5 text-[15px] font-semibold text-[#161616]">
+          <span className="w-8 h-8 rounded-full grid place-items-center bg-[var(--primary-soft)] text-[var(--primary-text)] border border-[var(--primary-border)]">
+            <Lightbulb size={16} />
           </span>
           Santé Végétale
         </div>
-        <div className="flex items-baseline gap-2 mt-3">
-          <span className="text-[32px] font-bold tracking-[-1px] text-[#064e2b]">95%</span>
-          <span className="text-[13px] font-semibold text-[#15803d]">Excellent</span>
+        <div className="flex items-baseline gap-2 mt-3 kpi-num">
+          <span className="text-[32px] font-bold tracking-[-1px] text-[#161616]">95%</span>
+          <span className="text-[13px] font-semibold text-[var(--primary-text)]">Excellent</span>
         </div>
       </div>
 
       <div className={`${CARD} p-5 min-h-[132px] flex flex-col justify-between`}>
-        <div className="flex items-center gap-2.5 text-[15px] font-semibold text-[#132a1e]">
-          <span className="w-8 h-8 rounded-lg grid place-items-center bg-[#e6f4ea] text-[#15803d]">
+        <div className="flex items-center gap-2.5 text-[15px] font-semibold text-[#161616]">
+          <span className="w-8 h-8 rounded-full grid place-items-center bg-[var(--primary-soft)] text-[var(--primary-text)] border border-[var(--primary-border)]">
             <Scan size={16} />
           </span>
           Zones actives
         </div>
-        <div className="flex items-baseline gap-2 mt-3">
-          <span className="text-[32px] font-bold tracking-[-1px] text-[#064e2b]">08</span>
+        <div className="flex items-baseline gap-2 mt-3 kpi-num">
+          <span className="text-[32px] font-bold tracking-[-1px] text-[#161616]">08</span>
           <span className="text-[13px] font-medium text-[#4b5a52]">Zones</span>
           <Pill tone="green" className="ml-auto">
             +2 hier
@@ -243,10 +243,10 @@ export function NutrientsCard() {
   return (
     <div className={`${CARD} p-5 min-h-[84px] flex flex-wrap sm:flex-nowrap items-center gap-4`}>
       <div>
-        <h4 className="m-0 text-sm font-semibold text-[#132a1e]">Statut nutriments du sol</h4>
+        <h4 className="m-0 text-sm font-semibold text-[#161616]">Statut nutriments du sol</h4>
         <p className="mt-0.5 text-[13px] text-[#4b5a52]">Composition nutritionnelle équilibrée</p>
       </div>
-      <div className="sm:ml-auto w-full sm:w-36 h-3.5 rounded-full bg-gradient-to-r from-[#a7e3b5] to-[#064e2b]" />
+      <div className="sm:ml-auto w-full sm:w-36 h-3.5 rounded-full bg-gradient-to-r from-[#ecfccb] via-[#c6f26b] to-[#65a30d]" />
       <Pill tone="green">Optimal</Pill>
     </div>
   )
@@ -266,18 +266,18 @@ export function IrrigationControls({
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div className={`${CARD} p-5 min-h-[156px] flex flex-col`}>
-        <Droplet size={20} className="text-[#064e2b]" />
-        <h4 className="mt-3 mb-0 text-sm font-semibold text-[#132a1e]">Arrosage auto</h4>
+        <Droplet size={20} className="text-[var(--primary-text)]" />
+        <h4 className="mt-3 mb-0 text-sm font-semibold text-[#161616]">Arrosage auto</h4>
         <p className="mt-0.5 text-[13px] text-[#4b5a52]">Arrosage toutes les 3 heures</p>
         <Toggle on={irrig} onChange={onToggleIrrig} label="Actif" />
       </div>
 
       <div className={`${CARD} p-5 min-h-[156px] flex flex-col`}>
         <div className="flex justify-between items-center">
-          <FlaskConical size={20} className="text-[#064e2b]" />
-          <span className="text-[28px] font-bold tracking-[-1px] leading-none text-[#132a1e]">6.4</span>
+          <FlaskConical size={20} className="text-[var(--primary-text)]" />
+          <span className="text-[28px] font-bold tracking-[-1px] leading-none text-[#161616] kpi-num">6.4</span>
         </div>
-        <h4 className="mt-2 mb-0 text-sm font-semibold text-[#132a1e]">Équilibreur de pH</h4>
+        <h4 className="mt-2 mb-0 text-sm font-semibold text-[#161616]">Équilibreur de pH</h4>
         <p className="mt-0.5 text-[13px] text-[#4b5a52]">Statut : Stable</p>
         <Toggle on={auto} onChange={onToggleAuto} label="Auto" />
       </div>
@@ -290,10 +290,10 @@ export function FertilizerCard() {
     <div className={`${CARD} p-5 min-h-[118px]`}>
       <div className="flex justify-between items-start gap-2">
         <div>
-          <h4 className="m-0 text-sm font-semibold text-[#132a1e]">Niveau d&apos;apport en fertilisant</h4>
+          <h4 className="m-0 text-sm font-semibold text-[#161616]">Niveau d&apos;apport en fertilisant</h4>
           <p className="mt-0.5 text-[13px] text-[#4b5a52]">Intensité du dosage en cours</p>
         </div>
-        <span className="text-[13px] font-semibold whitespace-nowrap text-[#064e2b]">Modéré - Élevé</span>
+        <span className="text-[13px] font-semibold whitespace-nowrap text-[var(--primary-text)]">Modéré - Élevé</span>
       </div>
       <div className="flex gap-1 mt-3.5">
         {FERT_COLORS.map((c, i) => (

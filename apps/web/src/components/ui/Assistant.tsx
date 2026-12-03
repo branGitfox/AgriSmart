@@ -49,11 +49,11 @@ export default function Assistant() {
             <span className="absolute bottom-1 right-0.5 w-3.5 h-3.5 rounded-full bg-green-500 border-2 border-white" />
           </div>
           <div>
-            <h3 className="m-0 text-lg font-semibold leading-snug text-[#132a1e]">AgriSmart AI Assistant</h3>
-            <p className="mt-0.5 text-[11px] font-semibold text-[#15803d]">Conseiller agro-climatique en continu</p>
+            <h3 className="m-0 text-lg font-semibold leading-snug text-[#161616]">AgriSmart AI Assistant</h3>
+            <p className="mt-0.5 text-[11px] font-semibold text-[var(--primary-text)]">Conseiller agro-climatique en continu</p>
           </div>
         </div>
-        <button type="button" aria-label="Options" className="p-1 rounded-lg hover:bg-[#f2f7f4] cursor-pointer">
+        <button type="button" aria-label="Options" className="p-1.5 rounded-full hover:bg-white/70 cursor-pointer">
           <MoreHorizontal size={18} color="#6b7b72" />
         </button>
       </div>
@@ -61,8 +61,8 @@ export default function Assistant() {
       <div className="flex-1 overflow-y-auto flex flex-col justify-end gap-3 py-4 max-h-[540px]">
         {msgs.map((m) =>
           m.diag ? (
-            <div key={m.id} className="rounded-xl bg-[#f2f7f4] px-4 py-3.5 text-[13px] leading-5 text-[#2a3a32] border border-[#064e2b]/[0.06]">
-              <div className="flex justify-between items-center mb-1.5 text-[11px] font-semibold text-[#14532d]">
+            <div key={m.id} className="rounded-2xl bg-white/55 backdrop-blur-md px-4 py-3.5 text-[13px] leading-5 text-[#2a3a32] border border-white/75">
+              <div className="flex justify-between items-center mb-1.5 text-[11px] font-semibold text-[var(--primary-text)]">
                 <span className="flex items-center gap-1.5">
                   <ClipboardList size={13} /> Diagnostic Parcelle A &amp; C
                 </span>
@@ -74,14 +74,14 @@ export default function Assistant() {
               <div className="flex flex-wrap gap-2 mt-2.5">
                 <button
                   type="button"
-                  className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-[#064e2b] hover:bg-[#0b6639] text-white transition-colors cursor-pointer"
+                  className="btn-primary-glass text-[11px] font-semibold px-3 py-1.5 rounded-full cursor-pointer"
                   onClick={() => send("Appliquer l'irrigation auto", 'irrig')}
                 >
                   Appliquer l&apos;irrigation auto
                 </button>
                 <button
                   type="button"
-                  className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-[#e2ebe6] hover:bg-[#d5e3db] text-[#14532d] transition-colors cursor-pointer"
+                  className="btn-secondary-glass text-[11px] font-semibold px-3 py-1.5 rounded-full cursor-pointer"
                   onClick={() => send('Détails du calcul', 'calc')}
                 >
                   Détails du calcul
@@ -103,8 +103,10 @@ export default function Assistant() {
                 />
               )}
               <div
-                className={`rounded-xl px-4 py-3 text-[13px] leading-5 ${
-                  m.from === 'me' ? 'bg-[#064e2b] text-white shadow-sm' : 'bg-[#f2f7f4] text-[#2a3a32]'
+                className={`rounded-2xl px-4 py-3 text-[13px] leading-5 ${
+                  m.from === 'me'
+                    ? 'bg-[var(--primary)] text-[#161616] font-medium shadow-[0_4px_14px_var(--primary-glow)]'
+                    : 'bg-white/60 backdrop-blur-md border border-white/75 text-[#2a3a32]'
                 }`}
               >
                 {m.body}
@@ -115,19 +117,19 @@ export default function Assistant() {
         <div ref={end} />
       </div>
 
-      <div className="flex items-center h-11 mt-2 rounded-xl bg-[#f2f7f4] pl-4 pr-2 border border-transparent focus-within:border-[#064e2b]/25 transition-colors">
+      <div className="glass-input flex items-center h-11 mt-2 rounded-full pl-4 pr-1.5">
         <input
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && send()}
           placeholder="Poser une question sur vos cultures..."
-          className="flex-1 min-w-0 bg-transparent outline-none text-[13px] text-[#1c2b24] placeholder:text-[#5b6b62]"
+          className="flex-1 min-w-0 bg-transparent outline-none text-[13px] text-[#161616] placeholder:text-[#5b6b62]"
         />
         <button
           type="button"
           onClick={() => send()}
           aria-label="Envoyer"
-          className="w-8 h-8 rounded-lg grid place-items-center bg-[#064e2b] hover:bg-[#0b6639] text-white transition-colors cursor-pointer"
+          className="btn-primary-glass w-8 h-8 rounded-full grid place-items-center cursor-pointer"
         >
           <ArrowUp size={16} />
         </button>

@@ -55,11 +55,11 @@ export default function WaterChart({ period }: { period: PeriodKey }) {
             onClick={() => setShowHum(!showHum)}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
               showHum
-                ? 'bg-[#e8f7ec] border-[#064e2b]/20 text-[#064e2b]'
-                : 'bg-[#f4f6f5] border-transparent text-[#85948c] opacity-60'
+                ? 'bg-[var(--primary-soft)] border-[var(--primary-border)] text-[var(--primary-text)]'
+                : 'bg-black/5 border-transparent text-[#85948c] opacity-60'
             }`}
           >
-            <i className="w-2 h-2 rounded-full bg-[#059669]" />
+            <i className="w-2 h-2 rounded-full bg-[#65a30d]" />
             Humidité (%)
           </button>
           <button
@@ -79,23 +79,23 @@ export default function WaterChart({ period }: { period: PeriodKey }) {
             onClick={() => setShowZone(!showZone)}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
               showZone
-                ? 'bg-[#dcfce7] border-[#16a34a]/20 text-[#15803d]'
-                : 'bg-[#f4f6f5] border-transparent text-[#85948c] opacity-60'
+                ? 'bg-[var(--primary-soft)] border-[var(--primary-border)] text-[var(--primary-text)]'
+                : 'bg-black/5 border-transparent text-[#85948c] opacity-60'
             }`}
           >
-            <i className="w-2 h-2 rounded-full bg-[#4ade80]" />
+            <i className="w-2 h-2 rounded-full bg-[#c6f26b]" />
             Optimum 45-60%
           </button>
         </div>
       </div>
 
-      <div className="mt-5 h-72 rounded-2xl bg-gradient-to-b from-[#f6fbf7] to-white border border-[#064e2b]/[0.07] p-3">
+      <div className="mt-5 h-72 rounded-2xl bg-white/45 border border-white/70 p-3">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={set.data} margin={{ top: 12, right: 8, left: -12, bottom: 2 }}>
             <defs>
               <linearGradient id="humAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#10b981" stopOpacity={0.34} />
-                <stop offset="85%" stopColor="#10b981" stopOpacity={0.03} />
+                <stop offset="0%" stopColor="#84cc16" stopOpacity={0.36} />
+                <stop offset="85%" stopColor="#c6f26b" stopOpacity={0.04} />
               </linearGradient>
               <linearGradient id="rainBarGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#0ea5e9" stopOpacity={0.75} />
@@ -130,9 +130,9 @@ export default function WaterChart({ period }: { period: PeriodKey }) {
               tick={{ fontSize: 10, fontWeight: 500, fill: '#0284c7' }}
             />
             {showZone && (
-              <ReferenceArea yAxisId="h" y1={45} y2={60} fill="#86efac" fillOpacity={0.22} />
+              <ReferenceArea yAxisId="h" y1={45} y2={60} fill="#c6f26b" fillOpacity={0.24} />
             )}
-            <Tooltip content={<ChartTip />} cursor={{ stroke: '#064e2b', strokeOpacity: 0.2, strokeDasharray: '4 4' }} />
+            <Tooltip content={<ChartTip />} cursor={{ stroke: '#65a30d', strokeOpacity: 0.25, strokeDasharray: '4 4' }} />
             {showRain && (
               <Bar yAxisId="r" dataKey="r" fill="url(#rainBarGrad)" radius={[6, 6, 0, 0]} barSize={18} />
             )}
@@ -141,11 +141,11 @@ export default function WaterChart({ period }: { period: PeriodKey }) {
                 yAxisId="h"
                 type="monotone"
                 dataKey="h"
-                stroke="#059669"
+                stroke="#65a30d"
                 strokeWidth={2.5}
                 fill="url(#humAreaGrad)"
-                dot={{ r: 3.5, fill: '#059669', stroke: '#ffffff', strokeWidth: 1.5 }}
-                activeDot={{ r: 5.5, fill: '#064e2b', stroke: '#ffffff', strokeWidth: 2 }}
+                dot={{ r: 3.5, fill: '#84cc16', stroke: '#ffffff', strokeWidth: 1.5 }}
+                activeDot={{ r: 5.5, fill: '#4d7c0f', stroke: '#ffffff', strokeWidth: 2 }}
               />
             )}
           </ComposedChart>

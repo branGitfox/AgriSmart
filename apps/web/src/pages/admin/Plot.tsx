@@ -186,9 +186,9 @@ export default function Plot() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
-            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#064e2b] text-white text-xs font-semibold shadow-xl border border-white/15"
+            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-[#161616] text-xs font-semibold shadow-xl border border-white/15"
           >
-            <CheckCircle2 size={16} className="text-[#4ade80] shrink-0" />
+            <CheckCircle2 size={16} className="text-[var(--primary-text)] shrink-0" />
             <span>{toast}</span>
           </motion.div>
         )}
@@ -197,23 +197,23 @@ export default function Plot() {
       {/* En-tête */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl md:text-[28px] font-bold tracking-tight text-[#1c2b24]">
+          <h1 className="text-2xl md:text-[28px] font-bold tracking-tight text-[#161616]">
             Mes parcelles
           </h1>
-          <p className="text-sm text-[#4b5a52] mt-1">
+          <p className="text-sm text-[#4b5563] mt-1">
             Suivi parcellaire, humidité du sol et pilotage de l&apos;irrigation en temps réel
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center p-1 rounded-xl bg-white border border-[#064e2b]/10 shadow-xs">
+          <div className="inline-flex items-center p-1 rounded-xl bg-white border border-white/75 shadow-xs">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-[#064e2b] text-white'
-                  : 'text-[#374740] hover:bg-[#e8f7ec]'
+                  ? 'bg-[var(--primary)] text-[#161616]'
+                  : 'text-[#374151] hover:bg-[var(--primary-soft)]'
               }`}
             >
               <LayoutGrid size={14} />
@@ -224,8 +224,8 @@ export default function Plot() {
               onClick={() => setViewMode('map')}
               className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'map'
-                  ? 'bg-[#064e2b] text-white'
-                  : 'text-[#374740] hover:bg-[#e8f7ec]'
+                  ? 'bg-[var(--primary)] text-[#161616]'
+                  : 'text-[#374151] hover:bg-[var(--primary-soft)]'
               }`}
             >
               <MapIcon size={14} />
@@ -236,7 +236,7 @@ export default function Plot() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#064e2b] text-white text-[13px] font-semibold shadow-[0_4px_12px_rgba(6,78,43,0.2)] hover:bg-[#0b6639] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[var(--primary)] text-[#161616] text-[13px] font-semibold shadow-[0_8px_24px_var(--primary-glow)] hover:bg-[var(--primary-hover)] transition-colors cursor-pointer"
           >
             <Plus size={15} />
             <span>Nouvelle parcelle</span>
@@ -247,28 +247,28 @@ export default function Plot() {
       {/* KPIs Parcelles */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
         <div className={`${CARD} p-4 flex items-center gap-3.5`}>
-          <span className="w-10 h-10 rounded-xl bg-[#e8f7ec] text-[#064e2b] grid place-items-center shrink-0">
+          <span className="w-10 h-10 rounded-xl bg-[var(--primary-soft)] text-[var(--primary-text)] grid place-items-center shrink-0">
             <Sprout size={18} />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5a52]">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5563]">
               Parcelles
             </p>
-            <p className="text-xl font-bold text-[#1c2b24] leading-tight mt-0.5">
+            <p className="text-xl font-bold text-[#161616] leading-tight mt-0.5">
               {parcels.length} actives
             </p>
           </div>
         </div>
 
         <div className={`${CARD} p-4 flex items-center gap-3.5`}>
-          <span className="w-10 h-10 rounded-xl bg-[#e8f7ec] text-[#064e2b] grid place-items-center shrink-0">
+          <span className="w-10 h-10 rounded-xl bg-[var(--primary-soft)] text-[var(--primary-text)] grid place-items-center shrink-0">
             <Layers size={18} />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5a52]">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5563]">
               Surface totale
             </p>
-            <p className="text-xl font-bold text-[#1c2b24] leading-tight mt-0.5">
+            <p className="text-xl font-bold text-[#161616] leading-tight mt-0.5">
               {stats.totalHa.toFixed(1).replace('.', ',')} ha
             </p>
           </div>
@@ -279,10 +279,10 @@ export default function Plot() {
             <Droplets size={18} />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5a52]">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5563]">
               Humidité moy.
             </p>
-            <p className="text-xl font-bold text-[#1c2b24] leading-tight mt-0.5">
+            <p className="text-xl font-bold text-[#161616] leading-tight mt-0.5">
               {stats.avgHum} %
             </p>
           </div>
@@ -291,16 +291,16 @@ export default function Plot() {
         <div className={`${CARD} p-4 flex items-center gap-3.5`}>
           <span
             className={`w-10 h-10 rounded-xl grid place-items-center shrink-0 ${
-              stats.alertsCount > 0 ? 'bg-[#fee2e2] text-[#b91c1c]' : 'bg-[#e8f7ec] text-[#064e2b]'
+              stats.alertsCount > 0 ? 'bg-[#fee2e2] text-[#b91c1c]' : 'bg-[var(--primary-soft)] text-[var(--primary-text)]'
             }`}
           >
             <AlertTriangle size={18} />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5a52]">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#4b5563]">
               À traiter
             </p>
-            <p className="text-xl font-bold text-[#1c2b24] leading-tight mt-0.5">
+            <p className="text-xl font-bold text-[#161616] leading-tight mt-0.5">
               {stats.alertsCount} {stats.alertsCount > 1 ? 'zones' : 'zone'}
             </p>
           </div>
@@ -323,19 +323,19 @@ export default function Plot() {
         <>
           {/* Barre de recherche & filtres */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-            <label className="flex items-center gap-2.5 h-10 px-3.5 rounded-xl bg-white border border-[#064e2b]/10 focus-within:border-[#064e2b]/35 shadow-xs sm:w-72">
-              <Search size={15} className="text-[#4b5a52] shrink-0" />
+            <label className="flex items-center gap-2.5 h-10 px-3.5 rounded-xl bg-white border border-white/75 focus-within:border-[var(--primary-border)] shadow-xs sm:w-72">
+              <Search size={15} className="text-[#4b5563] shrink-0" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Rechercher culture, sol, ID..."
-                className="w-full bg-transparent outline-none text-[13px] text-[#1c2b24] placeholder:text-[#7c8c84]"
+                className="w-full bg-transparent outline-none text-[13px] text-[#161616] placeholder:text-[#7c8c84]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  className="text-[#7c8c84] hover:text-[#1c2b24] cursor-pointer"
+                  className="text-[#7c8c84] hover:text-[#161616] cursor-pointer"
                 >
                   <X size={14} />
                 </button>
@@ -343,7 +343,7 @@ export default function Plot() {
             </label>
 
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-              <SlidersHorizontal size={14} className="text-[#4b5a52] mr-1 shrink-0 hidden sm:block" />
+              <SlidersHorizontal size={14} className="text-[#4b5563] mr-1 shrink-0 hidden sm:block" />
               {FILTER_OPTIONS.map((opt) => {
                 const count =
                   opt.id === 'all'
@@ -357,14 +357,14 @@ export default function Plot() {
                     onClick={() => setFilter(opt.id)}
                     className={`h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                       active
-                        ? 'bg-[#064e2b] text-white shadow-sm'
-                        : 'bg-white text-[#374740] border border-[#064e2b]/[0.08] hover:bg-[#e8f7ec]'
+                        ? 'bg-[var(--primary)] text-[#161616] shadow-[0_4px_14px_var(--primary-glow)]'
+                        : 'bg-white text-[#374151] border border-white/70 hover:bg-[var(--primary-soft)]'
                     }`}
                   >
                     <span>{opt.label}</span>
                     <span
                       className={`px-1.5 py-0.5 rounded-full text-[10px] ${
-                        active ? 'bg-white/20 text-white' : 'bg-[#f0faf2] text-[#064e2b]'
+                        active ? 'bg-white/20 text-white' : 'bg-[var(--primary-soft)] text-[var(--primary-text)]'
                       }`}
                     >
                       {count}
@@ -380,7 +380,7 @@ export default function Plot() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {filteredParcels.length === 0 ? (
                 <div className={`${CARD} p-8 text-center md:col-span-2`}>
-                  <p className="text-sm font-semibold text-[#1c2b24]">
+                  <p className="text-sm font-semibold text-[#161616]">
                     Aucune parcelle ne correspond à votre recherche.
                   </p>
                   <button
@@ -389,7 +389,7 @@ export default function Plot() {
                       setQuery('')
                       setFilter('all')
                     }}
-                    className="mt-3 text-xs font-semibold text-[#064e2b] underline cursor-pointer"
+                    className="mt-3 text-xs font-semibold text-[var(--primary-text)] underline cursor-pointer"
                   >
                     Réinitialiser les filtres
                   </button>
@@ -407,7 +407,7 @@ export default function Plot() {
                       onClick={() => setSelectedId(parcel.id)}
                       className={`${CARD} p-5 cursor-pointer relative ${
                         isSelected
-                          ? 'ring-2 ring-[#064e2b] border-[#064e2b]/30 bg-white'
+                          ? 'ring-2 ring-[var(--primary-border)] border-[var(--primary-border)] bg-white'
                           : 'hover:-translate-y-0.5'
                       }`}
                     >
@@ -416,17 +416,17 @@ export default function Plot() {
                           <span
                             className={`w-9 h-9 rounded-xl grid place-items-center text-sm font-bold shrink-0 ${
                               isSelected
-                                ? 'bg-[#064e2b] text-white'
-                                : 'bg-[#f0faf2] text-[#064e2b] border border-[#064e2b]/12'
+                                ? 'bg-[var(--primary)] text-[#161616]'
+                                : 'bg-[var(--primary-soft)] text-[var(--primary-text)] border border-white/75'
                             }`}
                           >
                             {parcel.id}
                           </span>
                           <div className="min-w-0">
-                            <h3 className="text-[15px] font-bold text-[#1c2b24] truncate">
+                            <h3 className="text-[15px] font-bold text-[#161616] truncate">
                               {parcel.name}
                             </h3>
-                            <p className="text-xs text-[#4b5a52] truncate">{parcel.note}</p>
+                            <p className="text-xs text-[#4b5563] truncate">{parcel.note}</p>
                           </div>
                         </div>
                         <Pill tone={parcel.tone}>{parcel.status}</Pill>
@@ -435,10 +435,10 @@ export default function Plot() {
                       {/* Jauge d'humidité */}
                       <div className="mt-4">
                         <div className="flex items-center justify-between text-xs mb-1.5">
-                          <span className="font-medium text-[#4b5a52]">Humidité du sol</span>
-                          <span className="font-bold text-[#1c2b24]">{parcel.hum} %</span>
+                          <span className="font-medium text-[#4b5563]">Humidité du sol</span>
+                          <span className="font-bold text-[#161616]">{parcel.hum} %</span>
                         </div>
-                        <div className="h-2 rounded-full bg-[#eef5f0] overflow-hidden">
+                        <div className="h-2 rounded-full bg-black/8 overflow-hidden">
                           <div
                             className="h-full rounded-full transition-all duration-500"
                             style={{
@@ -449,18 +449,18 @@ export default function Plot() {
                         </div>
                       </div>
 
-                      <div className="mt-4 pt-3.5 border-t border-[#064e2b]/[0.06] grid grid-cols-3 gap-2 text-xs">
+                      <div className="mt-4 pt-3.5 border-t border-white/70 grid grid-cols-3 gap-2 text-xs">
                         <div>
                           <span className="block text-[10px] uppercase text-[#6e7e76] font-semibold">
                             Surface
                           </span>
-                          <span className="font-semibold text-[#1c2b24]">{parcel.area}</span>
+                          <span className="font-semibold text-[#161616]">{parcel.area}</span>
                         </div>
                         <div>
                           <span className="block text-[10px] uppercase text-[#6e7e76] font-semibold">
                             Sol
                           </span>
-                          <span className="font-semibold text-[#1c2b24] truncate block">
+                          <span className="font-semibold text-[#161616] truncate block">
                             {parcel.soil}
                           </span>
                         </div>
@@ -468,7 +468,7 @@ export default function Plot() {
                           <span className="block text-[10px] uppercase text-[#6e7e76] font-semibold">
                             Récolte
                           </span>
-                          <span className="font-semibold text-[#1c2b24]">{parcel.harvest ?? '—'}</span>
+                          <span className="font-semibold text-[#161616]">{parcel.harvest ?? '—'}</span>
                         </div>
                       </div>
 
@@ -486,8 +486,8 @@ export default function Plot() {
                             isIrrigating
                               ? 'bg-[#dbeafe] text-[#0c4a7a]'
                               : parcel.tone === 'red'
-                              ? 'bg-[#064e2b] text-white hover:bg-[#0b6639]'
-                              : 'bg-[#f2f7f4] text-[#064e2b] hover:bg-[#e8f7ec]'
+                              ? 'btn-primary-glass'
+                              : 'bg-white/60 text-[var(--primary-text)] hover:bg-[var(--primary-soft)]'
                           }`}
                         >
                           <Droplets size={11} />
@@ -509,17 +509,17 @@ export default function Plot() {
                 transition={{ duration: 0.22 }}
                 className={`${CARD} p-5 md:p-6 xl:sticky xl:top-24`}
               >
-                <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#064e2b]/[0.08]">
+                <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/70">
                   <div className="flex items-center gap-3">
-                    <span className="w-11 h-11 rounded-2xl bg-[#064e2b] text-white text-base font-bold grid place-items-center shrink-0">
+                    <span className="w-11 h-11 rounded-2xl bg-[var(--primary)] text-[#161616] text-base font-bold grid place-items-center shrink-0">
                       {selectedParcel.id}
                     </span>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h2 className="text-lg font-bold text-[#1c2b24]">{selectedParcel.name}</h2>
+                        <h2 className="text-lg font-bold text-[#161616]">{selectedParcel.name}</h2>
                         <Pill tone={selectedParcel.tone}>{selectedParcel.status}</Pill>
                       </div>
-                      <p className="text-xs text-[#4b5a52] mt-0.5">{selectedParcel.note}</p>
+                      <p className="text-xs text-[#4b5563] mt-0.5">{selectedParcel.note}</p>
                     </div>
                   </div>
 
@@ -537,50 +537,50 @@ export default function Plot() {
 
                 {/* Caractéristiques clés */}
                 <div className="grid grid-cols-2 gap-3 my-4">
-                  <div className="p-3 rounded-xl bg-[#f7fbf8] border border-[#064e2b]/[0.06]">
-                    <span className="text-[11px] font-semibold uppercase text-[#4b5a52]">
+                  <div className="p-3 rounded-xl bg-white/55 border border-white/70">
+                    <span className="text-[11px] font-semibold uppercase text-[#4b5563]">
                       Superficie
                     </span>
-                    <p className="text-base font-bold text-[#1c2b24] mt-0.5">
+                    <p className="text-base font-bold text-[#161616] mt-0.5">
                       {selectedParcel.area}
                     </p>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#f7fbf8] border border-[#064e2b]/[0.06]">
-                    <span className="text-[11px] font-semibold uppercase text-[#4b5a52]">
+                  <div className="p-3 rounded-xl bg-white/55 border border-white/70">
+                    <span className="text-[11px] font-semibold uppercase text-[#4b5563]">
                       Type de sol
                     </span>
-                    <p className="text-base font-bold text-[#1c2b24] mt-0.5">
+                    <p className="text-base font-bold text-[#161616] mt-0.5">
                       {selectedParcel.soil}
                     </p>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#f7fbf8] border border-[#064e2b]/[0.06]">
-                    <span className="text-[11px] font-semibold uppercase text-[#4b5a52]">
+                  <div className="p-3 rounded-xl bg-white/55 border border-white/70">
+                    <span className="text-[11px] font-semibold uppercase text-[#4b5563]">
                       Humidité actuelle
                     </span>
-                    <p className="text-base font-bold text-[#1c2b24] mt-0.5">
+                    <p className="text-base font-bold text-[#161616] mt-0.5">
                       {selectedParcel.hum} %
                     </p>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#f7fbf8] border border-[#064e2b]/[0.06]">
-                    <span className="text-[11px] font-semibold uppercase text-[#4b5a52] flex items-center gap-1">
+                  <div className="p-3 rounded-xl bg-white/55 border border-white/70">
+                    <span className="text-[11px] font-semibold uppercase text-[#4b5563] flex items-center gap-1">
                       <Calendar size={11} /> Récolte estimée
                     </span>
-                    <p className="text-base font-bold text-[#1c2b24] mt-0.5">
+                    <p className="text-base font-bold text-[#161616] mt-0.5">
                       {selectedParcel.harvest ?? 'À définir'}
                     </p>
                   </div>
                 </div>
 
                 {/* Tendance humidité 7 jours */}
-                <div className="p-4 rounded-xl bg-[#f7fbf8] border border-[#064e2b]/[0.06] mb-4">
+                <div className="p-4 rounded-xl bg-white/55 border border-white/70 mb-4">
                   <div className="flex items-center justify-between text-xs mb-3">
-                    <span className="font-semibold text-[#1c2b24]">Tendance hydrique (7 jours)</span>
-                    <span className="text-[#4b5a52]">Seuil min : 30 %</span>
+                    <span className="font-semibold text-[#161616]">Tendance hydrique (7 jours)</span>
+                    <span className="text-[#4b5563]">Seuil min : 30 %</span>
                   </div>
                   <div className="grid grid-cols-7 gap-2 items-end h-24 pt-2">
                     {weeklyTrend.map((d) => (
                       <div key={d.day} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                        <div className="w-full max-w-[22px] rounded-t-md bg-[#e3efe7] relative flex items-end h-16 overflow-hidden">
+                        <div className="w-full max-w-[22px] rounded-t-md bg-black/8 relative flex items-end h-16 overflow-hidden">
                           <div
                             className="w-full rounded-t-md transition-all duration-300"
                             style={{
@@ -589,7 +589,7 @@ export default function Plot() {
                             }}
                           />
                         </div>
-                        <span className="text-[10px] font-medium text-[#4b5a52]">{d.day}</span>
+                        <span className="text-[10px] font-medium text-[#4b5563]">{d.day}</span>
                       </div>
                     ))}
                   </div>
@@ -603,7 +603,7 @@ export default function Plot() {
                     className={`flex-1 h-10 px-4 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                       irrigatingIds[selectedParcel.id]
                         ? 'bg-[#dbeafe] text-[#0c4a7a]'
-                        : 'bg-[#064e2b] text-white hover:bg-[#0b6639]'
+                        : 'btn-primary-glass'
                     }`}
                   >
                     <Droplets size={14} />
@@ -617,7 +617,7 @@ export default function Plot() {
                   <button
                     type="button"
                     onClick={() => setViewMode('map')}
-                    className="h-10 px-4 rounded-xl bg-white border border-[#064e2b]/15 text-xs font-semibold text-[#064e2b] hover:bg-[#e8f7ec] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-10 px-4 rounded-xl bg-white border border-black/10 text-xs font-semibold text-[var(--primary-text)] hover:bg-[var(--primary-soft)] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <span>Voir sur la carte</span>
                     <ArrowUpRight size={14} />
@@ -645,19 +645,19 @@ export default function Plot() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
               onSubmit={handleCreatePlot}
-              className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-[#064e2b]/10"
+              className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-white/75"
             >
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-lg font-bold text-[#1c2b24]">Ajouter une parcelle</h2>
-                  <p className="text-xs text-[#4b5a52]">
+                  <h2 className="text-lg font-bold text-[#161616]">Ajouter une parcelle</h2>
+                  <p className="text-xs text-[#4b5563]">
                     Renseignez les informations de la zone cultivée
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="p-1.5 rounded-lg text-[#4b5a52] hover:bg-[#f2f7f4] cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#4b5563] hover:bg-white/60 cursor-pointer"
                 >
                   <X size={18} />
                 </button>
@@ -665,7 +665,7 @@ export default function Plot() {
 
               <div className="flex flex-col gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-[#374740] mb-1">
+                  <label className="block text-xs font-semibold text-[#374151] mb-1">
                     Culture principale
                   </label>
                   <input
@@ -673,42 +673,42 @@ export default function Plot() {
                     placeholder="Ex : Tomates maraîchères"
                     value={newPlot.name}
                     onChange={(e) => setNewPlot({ ...newPlot, name: e.target.value })}
-                    className="w-full h-10 px-3.5 rounded-xl border border-[#064e2b]/15 text-sm outline-none focus:border-[#064e2b]"
+                    className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#374740] mb-1">
+                  <label className="block text-xs font-semibold text-[#374151] mb-1">
                     Variété / Note
                   </label>
                   <input
                     placeholder="Ex : Plantation sous paillage"
                     value={newPlot.note}
                     onChange={(e) => setNewPlot({ ...newPlot, note: e.target.value })}
-                    className="w-full h-10 px-3.5 rounded-xl border border-[#064e2b]/15 text-sm outline-none focus:border-[#064e2b]"
+                    className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#374740] mb-1">
+                    <label className="block text-xs font-semibold text-[#374151] mb-1">
                       Surface (ha)
                     </label>
                     <input
                       type="text"
                       value={newPlot.area}
                       onChange={(e) => setNewPlot({ ...newPlot, area: e.target.value })}
-                      className="w-full h-10 px-3.5 rounded-xl border border-[#064e2b]/15 text-sm outline-none focus:border-[#064e2b]"
+                      className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#374740] mb-1">
+                    <label className="block text-xs font-semibold text-[#374151] mb-1">
                       Type de sol
                     </label>
                     <select
                       value={newPlot.soil}
                       onChange={(e) => setNewPlot({ ...newPlot, soil: e.target.value })}
-                      className="w-full h-10 px-3 rounded-xl border border-[#064e2b]/15 text-sm bg-white outline-none focus:border-[#064e2b]"
+                      className="w-full h-10 px-3 rounded-xl border border-black/10 text-sm bg-white outline-none focus:border-[var(--primary-border)]"
                     >
                       {SOIL_TYPES.map((s) => (
                         <option key={s} value={s}>
@@ -721,7 +721,7 @@ export default function Plot() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#374740] mb-1">
+                    <label className="block text-xs font-semibold text-[#374151] mb-1">
                       Humidité initiale (%)
                     </label>
                     <input
@@ -730,17 +730,17 @@ export default function Plot() {
                       max={95}
                       value={newPlot.hum}
                       onChange={(e) => setNewPlot({ ...newPlot, hum: e.target.value })}
-                      className="w-full h-10 px-3.5 rounded-xl border border-[#064e2b]/15 text-sm outline-none focus:border-[#064e2b]"
+                      className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#374740] mb-1">
+                    <label className="block text-xs font-semibold text-[#374151] mb-1">
                       Récolte prévue
                     </label>
                     <input
                       value={newPlot.harvest}
                       onChange={(e) => setNewPlot({ ...newPlot, harvest: e.target.value })}
-                      className="w-full h-10 px-3.5 rounded-xl border border-[#064e2b]/15 text-sm outline-none focus:border-[#064e2b]"
+                      className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                     />
                   </div>
                 </div>
@@ -750,13 +750,13 @@ export default function Plot() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="h-10 px-4 rounded-xl text-xs font-semibold text-[#4b5a52] hover:bg-[#f2f7f4] cursor-pointer"
+                  className="h-10 px-4 rounded-xl text-xs font-semibold text-[#4b5563] hover:bg-white/60 cursor-pointer"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-5 rounded-xl bg-[#064e2b] text-white text-xs font-semibold hover:bg-[#0b6639] cursor-pointer"
+                  className="h-10 px-5 rounded-xl bg-[var(--primary)] text-[#161616] text-xs font-semibold hover:bg-[var(--primary-hover)] cursor-pointer"
                 >
                   Créer la parcelle
                 </button>

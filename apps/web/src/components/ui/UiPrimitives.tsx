@@ -38,7 +38,7 @@ export function Toggle({
         aria-label={label}
         onClick={() => onChange(!on)}
         className={`relative w-11 h-6 rounded-full shrink-0 transition-colors duration-200 cursor-pointer ${
-          on ? 'bg-[#064e2b]' : 'bg-[#cbd5d0]'
+          on ? 'bg-[var(--primary)] shadow-[0_4px_14px_var(--primary-glow)]' : 'bg-black/15'
         }`}
       >
         <span
@@ -47,7 +47,7 @@ export function Toggle({
           }`}
         />
       </button>
-      <span className={on ? 'text-[#064e2b]' : 'text-[#5b6b62]'}>{on ? label : 'Inactif'}</span>
+      <span className={on ? 'text-[#161616]' : 'text-[#5b6b62]'}>{on ? label : 'Inactif'}</span>
     </div>
   )
 }
@@ -76,18 +76,20 @@ export function KpiCard({
       className={`${CARD} p-5 min-h-[180px] flex flex-col`}
     >
       <div className="flex justify-between items-start gap-3">
-        <span className="text-xs font-semibold uppercase tracking-[0.6px] text-[#3d4b44] leading-4 pt-1">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.7px] text-[#4b5a52] leading-4 pt-1">
           {label}
         </span>
         <span
-          className={`w-11 h-11 rounded-xl grid place-items-center shrink-0 transition-transform duration-200 ${
-            red ? 'bg-[#fee2e2] text-[#dc2626]' : 'bg-[#dff1e4] text-[#064e2b]'
+          className={`w-11 h-11 rounded-full grid place-items-center shrink-0 border transition-transform duration-200 ${
+            red
+              ? 'bg-red-500/15 text-[#b91c1c] border-red-500/20'
+              : 'bg-[var(--primary-soft)] text-[var(--primary-text)] border-[var(--primary-border)]'
           }`}
         >
           <Icon size={20} />
         </span>
       </div>
-      <div className="my-2">{children}</div>
+      <div className="my-2 kpi-num">{children}</div>
       <div className="mt-auto pt-2">{foot}</div>
     </motion.div>
   )

@@ -33,24 +33,24 @@ export interface ChatMsg {
 }
 
 export const CARD =
-  'bg-white/95 rounded-2xl border border-[#064e2b]/[0.07] shadow-[0_2px_10px_rgba(6,78,43,0.04),0_1px_2px_rgba(6,78,43,0.05)] transition-all duration-200 hover:shadow-[0_10px_28px_rgba(6,78,43,0.08)] hover:border-[#064e2b]/15'
+  'glass-card rounded-[20px]'
 
 export const PILL_TONES: Record<Tone, string> = {
-  green: 'bg-[#bbf7d0] text-[#14532d]',
-  red: 'bg-[#fee2e2] text-[#b91c1c]',
-  blue: 'bg-[#dbeafe] text-[#0c4a7a]',
+  green: 'bg-[var(--primary-soft-strong)] text-[#2f4b0c] border border-[var(--primary-border)]',
+  red: 'bg-red-500/15 text-[#991b1b] border border-red-500/25',
+  blue: 'bg-sky-500/15 text-[#075985] border border-sky-500/25',
 }
 
 export const STATUS_TONES: Record<Tone, string> = {
-  red: 'bg-[#fee2e2] text-[#b91c1c]',
-  green: 'bg-[#c9f3d5] text-[#14532d]',
-  blue: 'bg-[#dbeafe] text-[#0c4a7a]',
+  red: 'bg-red-500/15 text-[#991b1b] border border-red-500/25',
+  green: 'bg-[var(--primary-soft-strong)] text-[#2f4b0c] border border-[var(--primary-border)]',
+  blue: 'bg-sky-500/15 text-[#075985] border border-sky-500/25',
 }
 
 export const MAP_PARCEL_COLORS: Record<Tone, { fill: string; stroke: string; badge: string }> = {
   red: { fill: '#ef4444', stroke: '#fecaca', badge: '#dc2626' },
-  green: { fill: '#22c55e', stroke: '#bbf7d0', badge: '#15803d' },
-  blue: { fill: '#3b82f6', stroke: '#bfdbfe', badge: '#0284c7' },
+  green: { fill: '#84cc16', stroke: '#d9f99d', badge: '#4d7c0f' },
+  blue: { fill: '#38bdf8', stroke: '#bae6fd', badge: '#0284c7' },
 }
 
 export const MOUILA_CENTER: LatLngTuple = [-1.8686, 11.0558]
@@ -133,9 +133,9 @@ export const INITIAL_PARCELS: ParcelItem[] = [
 
 export const FERT_COLORS = [
   '#b91c1c', '#c0261b', '#c62f1a', '#d24a16', '#e0661a', '#ea8118', '#f2a41a', '#f5c31c', '#f5d81e',
-  '#e3e224', '#c8e02a', '#a9dd2f', '#8bd634', '#6fcb38', '#52b83a', '#3da23a', '#2a8a37', '#1c7632',
-  '#13652d', '#0c5828', '#064e2b', '#064e2b', '#064e2b', '#064e2b', '#064e2b', '#d3dad6', '#d3dad6',
-  '#d3dad6', '#d3dad6', '#d3dad6',
+  '#e3e224', '#d9f99d', '#c6f26b', '#bef264', '#a3e635', '#84cc16', '#84cc16', '#65a30d', '#65a30d',
+  '#4d7c0f', '#4d7c0f', '#c6f26b', '#c6f26b', '#c6f26b', '#c6f26b', '#c6f26b', 'rgba(22,22,22,0.08)', 'rgba(22,22,22,0.08)',
+  'rgba(22,22,22,0.08)', 'rgba(22,22,22,0.08)', 'rgba(22,22,22,0.08)',
 ]
 
 export const CHART_SETS: Record<PeriodKey, { sub: string; data: { d: string; label: string; h: number; r: number }[] }> = {
@@ -175,7 +175,7 @@ export const CHART_SETS: Record<PeriodKey, { sub: string; data: { d: string; lab
   },
 }
 
-export const humColor = (p: number) => (p < 30 ? '#dc2626' : p > 60 ? '#0c4a7a' : '#15803d')
+export const humColor = (p: number) => (p < 30 ? '#dc2626' : p > 60 ? '#0284c7' : '#65a30d')
 
 export function computeGeoCentroid(coords: LatLngTuple[]): LatLngTuple {
   if (!coords.length) return MOUILA_CENTER
