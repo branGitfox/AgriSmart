@@ -1,6 +1,8 @@
 # AgriSmart
 
-AgriSmart est une plateforme  centrée sur les problèmes d’irrigation en agriculture. Elle aide les exploitants à repérer les parcelles qui nécessitent une intervention et à suivre l’humidité, les conditions météo et les actions d’irrigation depuis une même interface.
+![Photo d’AgriSmart](apps/web/public/image.png)
+
+AgriSmart est une plateforme centrée sur les problèmes d’irrigation en agriculture. Elle aide les exploitants à repérer les parcelles qui nécessitent une intervention et à suivre l’humidité, les conditions météo et les actions d’irrigation depuis une même interface.
 
 Le dépôt contient actuellement l’application web. Les écrans d’authentification et plusieurs données du tableau de bord sont des interfaces de démonstration ; aucun service backend d’authentification ou de persistance n’est fourni ici.
 
