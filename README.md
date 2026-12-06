@@ -1,14 +1,15 @@
 # AgriSmart
 
-AgriSmart est une interface de suivi agricole conçue pour centraliser les informations d’une exploitation : parcelles, mesures, irrigation, alertes et opérations.
+AgriSmart est une plateforme  centrée sur les problèmes d’irrigation en agriculture. Elle aide les exploitants à repérer les parcelles qui nécessitent une intervention et à suivre l’humidité, les conditions météo et les actions d’irrigation depuis une même interface.
 
 Le dépôt contient actuellement l’application web. Les écrans d’authentification et plusieurs données du tableau de bord sont des interfaces de démonstration ; aucun service backend d’authentification ou de persistance n’est fourni ici.
 
 ## Fonctionnalités
 
-- Tableau de bord de l’exploitation et suivi des parcelles
-- Carte permettant de consulter et de délimiter des parcelles
-- Vues des données, recommandations, alertes et historiques
+- Tableau de bord de l’exploitation et suivi des besoins en irrigation
+- Carte permettant de consulter et de délimiter les parcelles
+- Suivi de l’humidité, des données météo et des alertes liées aux parcelles
+- Recommandations et historique des interventions
 - Paramètres du profil et des notifications
 - Assistant de démonstration avec saisie et lecture vocales, selon la prise en charge du navigateur
 - Données météo courantes récupérées auprès d’Open-Meteo pour Mouila
