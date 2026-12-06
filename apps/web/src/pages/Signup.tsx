@@ -1,6 +1,8 @@
-import { useState, type ReactNode } from "react"
+import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Link, useNavigate } from "react-router"
+import { useForm, useWatch } from "react-hook-form"
+import { yupResolver } from "@hookform/resolvers/yup"
 import {
   ArrowLeft,
   Eye,
@@ -8,22 +10,21 @@ import {
   ChevronDown,
   CheckCircle2,
   ArrowRight,
-  Loader2,
 } from "lucide-react"
 import landscape from "../assets/landscape.png"
+import { signupSchema } from "../helpers/formSchemas"
+import type {
+  SignupFieldLabelProps,
+  SignupFormValues,
+  SignupSelectInputProps,
+  SignupStepPlanProps,
+  SignupStepProps,
+  SignupTextInputProps,
+} from "../types/forms"
 
 const INK = "#161616"
-const LIME = "#c6f26b"
 const FOREST = "#1f4d36"
 const EASE = [0.22, 1, 0.36, 1] as const
-
-type FieldError = Record<string, string>
-
-interface StepProps {
-  errors: FieldError
-  onChange: (key: string, value: string) => void
-  values: Record<string, string>
-}
 
 const SECTORS = [
   "Maraîchage",
@@ -59,7 +60,7 @@ const PLANS = [
     id: "pro",
     label: "Pro",
     price: "9 900 FCFA / mois",
-    desc: "Parcelles illimitées, temps réel, IA & recommandations.",
+    desc: "Parcelles illimitées, données en temps réel et recommandations.",
     recommended: true,
   },
   {
@@ -71,12 +72,12 @@ const PLANS = [
 ]
 
 const inputClass =
-  "h-12 w-full rounded-full border border-black/10 bg-white px-5 text-[14px] outline-none transition-colors placeholder:text-neutral-400 focus:border-black/30 focus-visible:ring-2 focus-visible:ring-[#c6f26b] disabled:opacity-50"
+  "h-12 w-full rounded-full border border-black/10 bg-white px-5 text-[14px] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#1f4d36] focus-visible:ring-2 focus-visible:ring-[#c6f26b] disabled:opacity-50"
 
 const inputErrorClass =
   "h-12 w-full rounded-full border border-red-400 bg-white px-5 text-[14px] outline-none transition-colors placeholder:text-neutral-400 focus:border-red-400 focus-visible:ring-2 focus-visible:ring-red-200"
 
-function FieldLabel({ children, htmlFor }: { children: ReactNode; htmlFor?: string }) {
+function FieldLabel({ children, htmlFor }: SignupFieldLabelProps) {
   return (
     <label htmlFor={htmlFor} className="mb-2 block text-[13px] font-medium" style={{ color: "#3a3a3a" }}>
       {children}
@@ -93,19 +94,10 @@ function TextInput({
   id,
   type = "text",
   placeholder,
-  value,
-  onChange,
+  register,
   error,
   autoFocus,
-}: {
-  id: string
-  type?: string
-  placeholder?: string
-  value: string
-  onChange: (v: string) => void
-  error?: string
-  autoFocus?: boolean
-}) {
+}: SignupTextInputProps) {
   const [show, setShow] = useState(false)
   const isPass = type === "password"
   return (
@@ -114,10 +106,9 @@ function TextInput({
         id={id}
         type={isPass && show ? "text" : type}
         placeholder={placeholder}
-        value={value}
         autoFocus={autoFocus}
         autoComplete="off"
-        onChange={(e) => onChange(e.target.value)}
+        {...register(id)}
         className={error ? inputErrorClass : inputClass}
         style={{ color: INK }}
       />
@@ -137,27 +128,18 @@ function TextInput({
 
 function SelectInput({
   id,
-  value,
-  onChange,
+  register,
   options,
   placeholder,
   error,
-}: {
-  id: string
-  value: string
-  onChange: (v: string) => void
-  options: string[]
-  placeholder?: string
-  error?: string
-}) {
+}: SignupSelectInputProps) {
   return (
     <div className="relative">
       <select
         id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`${error ? inputErrorClass : inputClass} appearance-none pr-10 ${value === "" ? "text-neutral-400" : ""}`}
-        style={{ color: value === "" ? undefined : INK }}
+        {...register(id)}
+        className={`${error ? inputErrorClass : inputClass} appearance-none pr-10`}
+        style={{ color: INK }}
       >
         {placeholder && (
           <option value="" disabled hidden>
@@ -173,7 +155,7 @@ function SelectInput({
   )
 }
 
-function StepOrganisation({ values, onChange, errors }: StepProps) {
+function StepOrganisation({ register, errors }: SignupStepProps) {
   return (
     <div className="flex flex-col gap-5">
       <div>
@@ -181,42 +163,39 @@ function StepOrganisation({ values, onChange, errors }: StepProps) {
         <TextInput
           id="orgName"
           placeholder="Ex : Coopérative AgriMouila"
-          value={values.orgName ?? ""}
-          onChange={(v) => onChange("orgName", v)}
-          error={errors.orgName}
+          register={register}
+          error={errors.orgName?.message}
           autoFocus
         />
-        <FieldMsg msg={errors.orgName} />
+        <FieldMsg msg={errors.orgName?.message} />
       </div>
       <div>
         <FieldLabel htmlFor="sector">Secteur agricole</FieldLabel>
         <SelectInput
           id="sector"
           placeholder="Sélectionner un secteur"
-          value={values.sector ?? ""}
-          onChange={(v) => onChange("sector", v)}
+          register={register}
           options={SECTORS}
-          error={errors.sector}
+          error={errors.sector?.message}
         />
-        <FieldMsg msg={errors.sector} />
+        <FieldMsg msg={errors.sector?.message} />
       </div>
       <div>
         <FieldLabel htmlFor="size">Taille de l'exploitation</FieldLabel>
         <SelectInput
           id="size"
           placeholder="Superficie approximative"
-          value={values.size ?? ""}
-          onChange={(v) => onChange("size", v)}
+          register={register}
           options={SIZES}
-          error={errors.size}
+          error={errors.size?.message}
         />
-        <FieldMsg msg={errors.size} />
+        <FieldMsg msg={errors.size?.message} />
       </div>
     </div>
   )
 }
 
-function StepAccount({ values, onChange, errors }: StepProps) {
+function StepAccount({ register, errors }: SignupStepProps) {
   return (
     <div className="flex flex-col gap-5">
       <div className="grid grid-cols-2 gap-4">
@@ -225,23 +204,21 @@ function StepAccount({ values, onChange, errors }: StepProps) {
           <TextInput
             id="firstName"
             placeholder="Jean"
-            value={values.firstName ?? ""}
-            onChange={(v) => onChange("firstName", v)}
-            error={errors.firstName}
+            register={register}
+            error={errors.firstName?.message}
             autoFocus
           />
-          <FieldMsg msg={errors.firstName} />
+          <FieldMsg msg={errors.firstName?.message} />
         </div>
         <div>
           <FieldLabel htmlFor="lastName">Nom</FieldLabel>
           <TextInput
             id="lastName"
             placeholder="Moukala"
-            value={values.lastName ?? ""}
-            onChange={(v) => onChange("lastName", v)}
-            error={errors.lastName}
+            register={register}
+            error={errors.lastName?.message}
           />
-          <FieldMsg msg={errors.lastName} />
+          <FieldMsg msg={errors.lastName?.message} />
         </div>
       </div>
       <div>
@@ -250,11 +227,10 @@ function StepAccount({ values, onChange, errors }: StepProps) {
           id="email"
           type="email"
           placeholder="jean@agrimouila.ga"
-          value={values.email ?? ""}
-          onChange={(v) => onChange("email", v)}
-          error={errors.email}
+          register={register}
+          error={errors.email?.message}
         />
-        <FieldMsg msg={errors.email} />
+        <FieldMsg msg={errors.email?.message} />
       </div>
       <div>
         <FieldLabel htmlFor="password">Mot de passe</FieldLabel>
@@ -262,17 +238,16 @@ function StepAccount({ values, onChange, errors }: StepProps) {
           id="password"
           type="password"
           placeholder="8 caractères minimum"
-          value={values.password ?? ""}
-          onChange={(v) => onChange("password", v)}
-          error={errors.password}
+          register={register}
+          error={errors.password?.message}
         />
-        <FieldMsg msg={errors.password} />
+        <FieldMsg msg={errors.password?.message} />
       </div>
     </div>
   )
 }
 
-function StepLocation({ values, onChange, errors }: StepProps) {
+function StepLocation({ register, errors }: SignupStepProps) {
   return (
     <div className="flex flex-col gap-5">
       <div>
@@ -280,24 +255,22 @@ function StepLocation({ values, onChange, errors }: StepProps) {
         <SelectInput
           id="country"
           placeholder="Sélectionner un pays"
-          value={values.country ?? ""}
-          onChange={(v) => onChange("country", v)}
+          register={register}
           options={COUNTRIES}
-          error={errors.country}
+          error={errors.country?.message}
         />
-        <FieldMsg msg={errors.country} />
+        <FieldMsg msg={errors.country?.message} />
       </div>
       <div>
         <FieldLabel htmlFor="city">Ville / Région</FieldLabel>
         <TextInput
           id="city"
           placeholder="Ex : Mouila, Ngounié"
-          value={values.city ?? ""}
-          onChange={(v) => onChange("city", v)}
-          error={errors.city}
+          register={register}
+          error={errors.city?.message}
           autoFocus
         />
-        <FieldMsg msg={errors.city} />
+        <FieldMsg msg={errors.city?.message} />
       </div>
       <div>
         <FieldLabel htmlFor="plotCount">Nombre de parcelles estimé</FieldLabel>
@@ -305,18 +278,16 @@ function StepLocation({ values, onChange, errors }: StepProps) {
           id="plotCount"
           type="number"
           placeholder="Ex : 4"
-          value={values.plotCount ?? ""}
-          onChange={(v) => onChange("plotCount", v)}
-          error={errors.plotCount}
+          register={register}
+          error={errors.plotCount?.message}
         />
-        <FieldMsg msg={errors.plotCount} />
+        <FieldMsg msg={errors.plotCount?.message} />
       </div>
     </div>
   )
 }
 
-function StepPlan({ values, onChange }: StepProps) {
-  const selected = values.plan ?? "pro"
+function StepPlan({ selected, setValue, errors }: SignupStepPlanProps) {
   return (
     <div className="flex flex-col gap-3">
       {PLANS.map((plan) => {
@@ -325,7 +296,7 @@ function StepPlan({ values, onChange }: StepProps) {
           <button
             key={plan.id}
             type="button"
-            onClick={() => onChange("plan", plan.id)}
+            onClick={() => setValue("plan", plan.id, { shouldDirty: true })}
             className={`relative w-full rounded-2xl border px-5 py-4 text-left transition-all duration-200 ${
               active
                 ? "border-[#1f4d36] bg-[#f3faf3] shadow-[0_0_0_2px_rgba(31,77,54,0.10)]"
@@ -335,7 +306,7 @@ function StepPlan({ values, onChange }: StepProps) {
             {plan.recommended && (
               <span
                 className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                style={{ backgroundColor: LIME, color: INK }}
+                style={{ backgroundColor: FOREST, color: "white" }}
               >
                 Recommandé
               </span>
@@ -363,6 +334,7 @@ function StepPlan({ values, onChange }: StepProps) {
           </button>
         )
       })}
+      {errors.plan && <FieldMsg msg={errors.plan.message} />}
     </div>
   )
 }
@@ -388,63 +360,58 @@ const STEP_SUBTITLES = [
   "Commencez gratuitement, upgradez à tout moment.",
 ]
 
-function validateStep(step: number, values: Record<string, string>): FieldError {
-  const e: FieldError = {}
-  if (step === 0) {
-    if (!values.orgName?.trim()) e.orgName = "Ce champ est requis"
-    if (!values.sector) e.sector = "Sélectionnez un secteur"
-    if (!values.size) e.size = "Sélectionnez une taille"
-  }
-  if (step === 1) {
-    if (!values.firstName?.trim()) e.firstName = "Requis"
-    if (!values.lastName?.trim()) e.lastName = "Requis"
-    if (!values.email?.includes("@")) e.email = "Adresse e-mail invalide"
-    if ((values.password ?? "").length < 8) e.password = "8 caractères minimum"
-  }
-  if (step === 2) {
-    if (!values.country) e.country = "Sélectionnez un pays"
-    if (!values.city?.trim()) e.city = "Ce champ est requis"
-  }
-  return e
-}
-
 export default function Signup() {
   const navigate = useNavigate()
   const [step, setStep] = useState(0)
   const [direction, setDirection] = useState(1)
-  const [values, setValues] = useState<Record<string, string>>({ plan: "pro" })
-  const [errors, setErrors] = useState<FieldError>({})
-  const [loading, setLoading] = useState(false)
-  const [done, setDone] = useState(false)
+  const {
+    register,
+    handleSubmit,
+    control,
+    setValue,
+    clearErrors,
+    formState: { errors },
+  } = useForm<SignupFormValues, { step: number }>({
+    context: { step },
+    defaultValues: {
+      orgName: "",
+      sector: "",
+      size: "",
+      firstName: "",
+      lastName: "",
+      email: "",
+      password: "",
+      country: "",
+      city: "",
+      plotCount: "",
+      plan: "pro",
+    },
+    resolver: yupResolver(signupSchema),
+  })
+  const selectedPlan = useWatch({ control, name: "plan" })
 
   const isLast = step === STEPS.length - 1
 
-  function handleChange(key: string, value: string) {
-    setValues((v) => ({ ...v, [key]: value }))
-    setErrors((e) => ({ ...e, [key]: "" }))
-  }
-
-  function goNext() {
-    const errs = validateStep(step, values)
-    if (Object.keys(errs).length) { setErrors(errs); return }
+  const submitStep = handleSubmit((data) => {
     if (isLast) {
-      setLoading(true)
-      setTimeout(() => { setLoading(false); setDone(true) }, 1200)
+      navigate("/verification-code", {
+        state: { email: data.email.trim() },
+      })
       return
     }
     setDirection(1)
     setStep((s) => s + 1)
-    setErrors({})
-  }
+    clearErrors()
+  })
 
   function goBack() {
     if (step === 0) { navigate("/"); return }
     setDirection(-1)
     setStep((s) => s - 1)
-    setErrors({})
+    clearErrors()
   }
 
-  const stepProps: StepProps = { values, onChange: handleChange, errors }
+  const stepProps: SignupStepProps = { register, errors }
 
   const variants = {
     enter:  (d: number) => ({ x: d > 0 ? 40 : -40, opacity: 0 }),
@@ -477,37 +444,7 @@ export default function Signup() {
           </header>
 
           <main className="flex flex-1 flex-col justify-center py-10">
-            {done ? (
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: EASE }}
-                className="mx-auto w-full max-w-[420px] text-center"
-              >
-                <span
-                  className="mx-auto flex h-16 w-16 items-center justify-center rounded-full"
-                  style={{ backgroundColor: LIME }}
-                >
-                  <CheckCircle2 className="h-8 w-8" style={{ color: FOREST }} strokeWidth={2} />
-                </span>
-                <h2 className="mt-7 text-[26px] font-semibold tracking-tight" style={{ color: "#262626" }}>
-                  Votre compte est créé !
-                </h2>
-                <p className="mt-3 text-[14px] leading-relaxed text-neutral-400">
-                  Bienvenue sur AgriSmart. Votre espace est prêt — commencez à configurer vos parcelles.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => navigate("/admin")}
-                  className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[14px] font-semibold shadow-[0_6px_16px_rgba(120,170,30,0.30)] transition-transform hover:-translate-y-0.5"
-                  style={{ backgroundColor: LIME, color: INK }}
-                >
-                  Accéder au tableau de bord
-                  <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
-                </button>
-              </motion.div>
-            ) : (
-              <div className="mx-auto w-full max-w-[420px]">
+            <div className="mx-auto w-full max-w-[420px]">
 
                 <div className="mb-10">
                   <div className="flex items-center">
@@ -524,8 +461,8 @@ export default function Signup() {
                             }`}
                             style={{
                               backgroundColor:
-                                i < step ? FOREST : i === step ? LIME : "#f0f0f0",
-                              color: i < step ? "white" : i === step ? INK : undefined,
+                                i < step ? FOREST : i === step ? FOREST : "#f0f0f0",
+                              color: i <= step ? "white" : undefined,
                             }}
                           >
                             {i < step ? (
@@ -573,37 +510,38 @@ export default function Signup() {
                       {STEP_SUBTITLES[step]}
                     </p>
 
-                    <div className="mt-8">
-                      {step === 0 && <StepOrganisation {...stepProps} />}
-                      {step === 1 && <StepAccount {...stepProps} />}
-                      {step === 2 && <StepLocation {...stepProps} />}
-                      {step === 3 && <StepPlan {...stepProps} />}
-                    </div>
+                    <form onSubmit={submitStep} noValidate>
+                      <div className="mt-8">
+                        {step === 0 && <StepOrganisation {...stepProps} />}
+                        {step === 1 && <StepAccount {...stepProps} />}
+                        {step === 2 && <StepLocation {...stepProps} />}
+                        {step === 3 && (
+                          <StepPlan
+                            {...stepProps}
+                            selected={selectedPlan}
+                            setValue={setValue}
+                          />
+                        )}
+                      </div>
 
-                    <button
-                      type="button"
-                      onClick={goNext}
-                      disabled={loading}
-                      className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[14px] font-semibold shadow-[0_6px_16px_rgba(120,170,30,0.30)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(120,170,30,0.38)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
-                      style={{ backgroundColor: LIME, color: INK }}
-                    >
-                      {loading ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                          Création en cours…
-                        </>
-                      ) : isLast ? (
-                        <>
-                          Créer mon compte
-                          <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
-                        </>
-                      ) : (
-                        <>
-                          Continuer
-                          <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
-                        </>
-                      )}
-                    </button>
+                      <button
+                        type="submit"
+                        className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[14px] font-semibold shadow-[0_6px_16px_rgba(120,170,30,0.30)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(120,170,30,0.38)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+                        style={{ backgroundColor: FOREST, color: "white" }}
+                      >
+                        {isLast ? (
+                          <>
+                            Continuer vers la vérification
+                            <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
+                          </>
+                        ) : (
+                          <>
+                            Continuer
+                            <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
+                          </>
+                        )}
+                      </button>
+                    </form>
                   </motion.div>
                 </AnimatePresence>
 
@@ -617,8 +555,7 @@ export default function Signup() {
                     Se connecter
                   </Link>
                 </p>
-              </div>
-            )}
+            </div>
           </main>
         </div>
 
@@ -642,7 +579,7 @@ export default function Signup() {
               className="absolute inset-x-0 bottom-0 px-10 pb-10 pt-24 text-[22px] font-normal leading-[1.25] tracking-[-0.02em] text-white"
               style={{ background: "linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0))" }}
             >
-              Une agriculture plus intelligente.
+              Une agriculture mieux maîtrisée.
               <br />
               De meilleures décisions.
             </p>

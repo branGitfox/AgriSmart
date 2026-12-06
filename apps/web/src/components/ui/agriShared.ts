@@ -36,14 +36,14 @@ export const CARD =
   'glass-card rounded-[20px]'
 
 export const PILL_TONES: Record<Tone, string> = {
-  green: 'bg-[var(--primary-soft-strong)] text-[#2f4b0c] border border-[var(--primary-border)]',
+  green: 'bg-[var(--primary-soft-strong)] text-white border border-[var(--primary-border)]',
   red: 'bg-red-500/15 text-[#991b1b] border border-red-500/25',
   blue: 'bg-sky-500/15 text-[#075985] border border-sky-500/25',
 }
 
 export const STATUS_TONES: Record<Tone, string> = {
   red: 'bg-red-500/15 text-[#991b1b] border border-red-500/25',
-  green: 'bg-[var(--primary-soft-strong)] text-[#2f4b0c] border border-[var(--primary-border)]',
+  green: 'bg-[var(--primary-soft-strong)] text-white border border-[var(--primary-border)]',
   blue: 'bg-sky-500/15 text-[#075985] border border-sky-500/25',
 }
 

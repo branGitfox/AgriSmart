@@ -54,7 +54,7 @@ export default function Recommendations({ onAll }: { onAll: () => void }) {
               type="button"
               onClick={() => setPlanned(!planned)}
               className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-all cursor-pointer active:scale-95 ${
-                planned ? 'bg-[var(--primary-soft-strong)] text-[var(--primary-text)] border border-[var(--primary-border)]' : 'btn-primary-glass'
+                planned ? 'bg-[var(--primary-soft-strong)] text-white border border-[var(--primary-border)]' : 'btn-primary-glass'
               }`}
             >
               {planned ? 'Irrigation planifiée ✓' : 'Planifier irrigation'}

@@ -5,7 +5,7 @@ import {
 } from 'lucide-react'
 import { CARD, FERT_COLORS, type ParcelItem, type PeriodKey } from './agriShared'
 import { KpiCard, Pill, Toggle } from './UiPrimitives'
-import { dynamicWeatherIcon } from '../../helpers/meteo.helper'
+import { dynamicWeatherIcon, dynamicWeatherText } from '../../helpers/meteo.helper'
 
 export function OverviewTopBar({
   sync,
@@ -29,7 +29,7 @@ export function OverviewTopBar({
           Vue d&apos;ensemble agro-climatique
         </h1>
         <div className="flex flex-wrap items-center gap-2 mb-1.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--primary-soft-strong)] text-[var(--primary-text)] border border-[var(--primary-border)]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[var(--primary-soft-strong)] text-white border border-[var(--primary-border)]">
             <span className="w-2 h-2 rounded-full bg-[#65a30d] animate-pulse" />
             Télémétrie capteurs en direct
           </span>
@@ -163,14 +163,23 @@ export function KpiGrid({ parcels }: { parcels: ParcelItem[] }) {
 }
 
 export function WeatherCard({current}:MeteoResponse) {
+  const weatherText = dynamicWeatherText(
+    current.temperature_2m,
+    current.wind_speed_10m,
+    current.relative_humidity_2m
+  )
+
   return (
     <section className={`${CARD} p-6 grid grid-cols-1 md:grid-cols-[1fr_224px] gap-4 items-center min-h-[172px]`}>
       <div>
-        <h3 className="m-0 mb-4 text-xl font-semibold text-[#161616]">Partiellement nuageux</h3>
+        <h3 className="m-0 mb-4 text-xl font-semibold text-[#161616]">{weatherText}</h3>
         <div className="flex items-center gap-4">
           <span className="relative w-16 h-16 rounded-2xl grid place-items-center shrink-0 ">
           
-            <img src={dynamicWeatherIcon(current.temperature_2m, current.wind_speed_10m, current.relative_humidity_2m)} alt="weather icon" />
+            <img
+              src={dynamicWeatherIcon(current.temperature_2m, current.wind_speed_10m, current.relative_humidity_2m)}
+              alt={weatherText}
+            />
           
           </span>
           <div>

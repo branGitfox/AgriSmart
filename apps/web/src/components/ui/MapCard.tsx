@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useForm, useWatch } from 'react-hook-form'
+import { yupResolver } from '@hookform/resolvers/yup'
 import {
   Maximize2, Minimize2, Layers, Plus, Minus, PenTool, Check, X, Undo2, RotateCcw, MapPin, Trash2, Compass,
 } from 'lucide-react'
@@ -9,6 +11,8 @@ import {
   computeGeoCentroid, computeLatLngAreaHa, type LatLngTuple, MAP_PARCEL_COLORS, MOUILA_CENTER, type ParcelItem, type Tone,
 } from './agriShared'
 import { Pill } from './UiPrimitives'
+import { mapParcelSchema } from '../../helpers/formSchemas'
+import type { MapParcelFormValues } from '../../types/forms'
 
 const SENSOR_COORDS: LatLngTuple[] = [
   [-1.8678, 11.0554],
@@ -275,9 +279,18 @@ export default function MapCard({
   const [draftCoords, setDraftCoords] = useState<LatLngTuple[]>([])
   const [pendingCoords, setPendingCoords] = useState<LatLngTuple[] | null>(null)
 
-  const [newName, setNewName] = useState('')
-  const [newSoil, setNewSoil] = useState('Ferrallitique')
-  const [newTone, setNewTone] = useState<Tone>('green')
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    control,
+    reset,
+    formState: { errors },
+  } = useForm<MapParcelFormValues>({
+    defaultValues: { name: '', soil: 'Ferrallitique', tone: 'green' },
+    resolver: yupResolver(mapParcelSchema),
+  })
+  const selectedTone = useWatch({ control, name: 'tone' })
 
   const mapRef = useRef<L.Map | null>(null)
   const selectedParcel = parcels.find((p) => p.id === selectedId) || parcels[0]
@@ -292,10 +305,10 @@ export default function MapCard({
     setDrawMode(false)
     setDraftCoords([])
     setPendingCoords(null)
+    reset()
   }
 
-  const saveNewParcel = (e: React.FormEvent) => {
-    e.preventDefault()
+  const saveNewParcel = (formData: MapParcelFormValues) => {
     if (!pendingCoords || pendingCoords.length < 3) return
     const nextCharCode = 65 + parcels.length
     const nextId = nextCharCode <= 90 ? String.fromCharCode(nextCharCode) : `P${parcels.length + 1}`
@@ -311,13 +324,13 @@ export default function MapCard({
     }
     const created: ParcelItem = {
       id: nextId,
-      name: newName.trim() || `Culture ${nextId}`,
+      name: formData.name.trim(),
       note: 'Parcelle délimitée par satellite',
-      soil: newSoil,
+      soil: formData.soil,
       area: computeLatLngAreaHa(pendingCoords),
-      hum: humMap[newTone],
-      status: statusMap[newTone],
-      tone: newTone,
+      hum: humMap[formData.tone],
+      status: statusMap[formData.tone],
+      tone: formData.tone,
       last: "À l'instant",
       harvest: 'Déc 2024',
       coords: pendingCoords,
@@ -325,9 +338,9 @@ export default function MapCard({
     }
     onAddParcel(created)
     setSelectedId(created.id)
-    setNewName('')
     setPendingCoords(null)
     setDrawMode(false)
+    reset()
   }
 
   const ctrlBtn =
@@ -526,7 +539,8 @@ export default function MapCard({
         <AnimatePresence>
           {pendingCoords && (
             <motion.form
-              onSubmit={saveNewParcel}
+              onSubmit={handleSubmit(saveNewParcel)}
+              noValidate
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -550,15 +564,13 @@ export default function MapCard({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <input
                   type="text"
-                  required
-                  value={newName}
-                  onChange={(e) => setNewName(e.target.value)}
+                  {...register('name')}
+                  aria-invalid={!!errors.name}
                   placeholder="Culture (ex: Cacao, Ananas...)"
                   className="glass-input h-9 px-3 rounded-xl text-xs font-medium outline-none"
                 />
                 <select
-                  value={newSoil}
-                  onChange={(e) => setNewSoil(e.target.value)}
+                  {...register('soil')}
                   className="h-9 px-2.5 rounded-lg bg-[#f2f7f4] text-xs font-medium outline-none"
                 >
                   <option value="Ferrallitique">Sol Ferrallitique</option>
@@ -567,8 +579,8 @@ export default function MapCard({
                   <option value="Hydromorphe">Sol Hydromorphe</option>
                 </select>
                 <select
-                  value={newTone}
-                  onChange={(e) => setNewTone(e.target.value as Tone)}
+                  value={selectedTone}
+                  onChange={(event) => setValue('tone', event.target.value as Tone, { shouldDirty: true })}
                   className="h-9 px-2.5 rounded-lg bg-[#f2f7f4] text-xs font-medium outline-none"
                 >
                   <option value="green">Statut : Optimal</option>
@@ -576,6 +588,7 @@ export default function MapCard({
                   <option value="blue">Statut : À surveiller</option>
                 </select>
               </div>
+              {errors.name && <p role="alert" className="mt-1 text-[11px] text-red-600">{errors.name.message}</p>}
               <div className="mt-3 flex justify-end gap-2">
                 <button
                   type="button"

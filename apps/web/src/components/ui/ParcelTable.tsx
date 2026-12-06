@@ -85,7 +85,7 @@ export default function ParcelTable({
                       setMenu(false)
                     }}
                     className={`block w-full text-left px-3 py-2 text-[13px] rounded-xl hover:bg-[var(--primary-soft)] cursor-pointer transition-colors ${
-                      f === filter ? 'bg-[var(--primary-soft-strong)] font-semibold text-[var(--primary-text)]' : ''
+                      f === filter ? 'bg-[var(--primary-soft-strong)] font-semibold text-white' : ''
                     }`}
                   >
                     {f}

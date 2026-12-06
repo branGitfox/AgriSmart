@@ -223,7 +223,7 @@ export default function RecommendationsPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
-            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-[#161616] text-xs font-semibold shadow-xl border border-white/15"
+            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold shadow-xl border border-white/15"
           >
             <CheckCircle2 size={16} className="text-[var(--primary-text)] shrink-0" />
             <span>{toast}</span>
@@ -264,7 +264,7 @@ export default function RecommendationsPage() {
           <button
             type="button"
             onClick={handleRefresh}
-            className="h-10 px-4 rounded-xl bg-[var(--primary)] text-[#161616] text-[13px] font-semibold hover:bg-[var(--primary-hover)] inline-flex items-center gap-2 shadow-[0_8px_24px_var(--primary-glow)] transition-colors cursor-pointer"
+            className="h-10 px-4 rounded-xl bg-[var(--primary)] text-white text-[13px] font-semibold hover:bg-[var(--primary-hover)] inline-flex items-center gap-2 shadow-[0_8px_24px_var(--primary-glow)] transition-colors cursor-pointer"
           >
             <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
             <span>Recalculer</span>
@@ -339,7 +339,7 @@ export default function RecommendationsPage() {
                 onClick={() => setCategory(id)}
                 className={`h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                   active
-                    ? 'bg-[var(--primary)] text-[#161616] shadow-[0_4px_14px_var(--primary-glow)]'
+                    ? 'bg-[var(--primary)] text-white shadow-[0_4px_14px_var(--primary-glow)]'
                     : 'bg-white text-[#374151] border border-white/70 hover:bg-[var(--primary-soft)]'
                 }`}
               >
@@ -365,7 +365,7 @@ export default function RecommendationsPage() {
                 onClick={() => setStatusView(s.id)}
                 className={`h-7 px-2.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                   statusView === s.id
-                    ? 'bg-[var(--primary)] text-[#161616]'
+                    ? 'bg-[var(--primary)] text-white'
                     : 'text-[#374151] hover:bg-[var(--primary-soft)]'
                 }`}
               >

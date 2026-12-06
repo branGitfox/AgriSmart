@@ -1,39 +1,34 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
+import { Link } from "react-router"
+import { useForm } from "react-hook-form"
+import { yupResolver } from "@hookform/resolvers/yup"
 import landscape from "../assets/landscape.png";
+import { loginSchema } from "../helpers/formSchemas"
+import type { LoginFormValues, LoginProps } from "../types/forms"
 
 const INK = "#161616";
-const LIME = "#c6f26b";
 
 
-export default function Login({
-  onLogin,
-}: {
-  onLogin?: (data: {
-    email: string;
-    password: string;
-    remember: boolean;
-  }) => Promise<void> | void;
-}) {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [remember, setRemember] = useState(true)
+export default function Login({ onLogin }: LoginProps) {
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormValues>({
+    defaultValues: { email: "", password: "", remember: true },
+    resolver: yupResolver(loginSchema),
+  })
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
+  async function submitLogin(data: LoginFormValues) {
     setError(null)
-
-    if (!email.trim() || !password) {
-      setError("Veuillez renseigner votre adresse e-mail et votre mot de passe.")
-      return;
-    }
 
     try {
       setLoading(true);
-      await onLogin?.({ email: email.trim(), password, remember })
+      await onLogin?.({ ...data, email: data.email.trim() })
     } catch {
       setError("Adresse e-mail ou mot de passe incorrect.")
     } finally {
@@ -42,7 +37,7 @@ export default function Login({
   }
 
   const inputClass =
-    "h-12 w-full rounded-full border border-black/10 bg-white px-5 text-[14px] outline-none transition-colors placeholder:text-neutral-400 focus:border-black/40 focus-visible:ring-2 focus-visible:ring-[#c6f26b]";
+    "h-12 w-full rounded-full border border-black/10 bg-white px-5 text-[14px] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#1f4d36] focus-visible:ring-2 focus-visible:ring-[#c6f26b]";
 
   return (
     <div
@@ -91,23 +86,22 @@ export default function Login({
                 et vos recommandations.
               </p>
 
-              <form onSubmit={handleSubmit} noValidate className="mt-10 space-y-5">
+              <form onSubmit={handleSubmit(submitLogin)} noValidate className="mt-10 space-y-5">
                 <div>
                   <label htmlFor="email" className="mb-2 block text-[13px] font-medium">
                     Adresse e-mail
                   </label>
                   <input
                     id="email"
-                    name="email"
                     type="email"
                     autoComplete="email"
                     inputMode="email"
                     placeholder="vous@exploitation.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    aria-invalid={!!error}
+                    {...register("email")}
+                    aria-invalid={!!errors.email}
                     className={inputClass}
                   />
+                  {errors.email && <p role="alert" className="mt-1.5 pl-4 text-[12px] text-red-500">{errors.email.message}</p>}
                 </div>
 
                 <div>
@@ -115,23 +109,21 @@ export default function Login({
                     <label htmlFor="password" className="text-[13px] font-medium">
                       Mot de passe
                     </label>
-                    <a
-                      href="/mot-de-passe-oublie"
+                    <Link
+                      to="/mot-de-passe-oublie"
                       className="text-[13px] text-neutral-400 transition-colors hover:text-neutral-800"
                     >
                       Mot de passe oublié ?
-                    </a>
+                    </Link>
                   </div>
                   <div className="relative">
                     <input
                       id="password"
-                      name="password"
                       type={showPassword ? "text" : "password"}
                       autoComplete="current-password"
                       placeholder="••••••••"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      aria-invalid={!!error}
+                      {...register("password")}
+                      aria-invalid={!!errors.password}
                       className={`${inputClass} pr-12`}
                     />
                     <button
@@ -152,13 +144,13 @@ export default function Login({
                       )}
                     </button>
                   </div>
+                  {errors.password && <p role="alert" className="mt-1.5 pl-4 text-[12px] text-red-500">{errors.password.message}</p>}
                 </div>
 
                 <label className="flex cursor-pointer items-center gap-2.5 text-[13px] text-neutral-500">
                   <input
                     type="checkbox"
-                    checked={remember}
-                    onChange={(e) => setRemember(e.target.checked)}
+                    {...register("remember")}
                     className="h-4 w-4 rounded border-black/20 accent-[#1f4d36]"
                   />
                   Rester connecté
@@ -177,7 +169,7 @@ export default function Login({
                   type="submit"
                   disabled={loading}
                   className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium shadow-[0_6px_16px_rgba(120,170,30,0.30)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
-                  style={{ backgroundColor: LIME, color: INK }}
+                  style={{ backgroundColor: "var(--primary)", color: "var(--primary-ink)" }}
                 >
                   {loading ? (
                     <>
@@ -231,7 +223,7 @@ export default function Login({
                   "linear-gradient(to top, rgba(0,0,0,0.45), rgba(0,0,0,0))",
               }}
             >
-              Une agriculture plus intelligente.
+              Une agriculture mieux maîtrisée.
               <br />
               De meilleures décisions.
             </p>

@@ -196,7 +196,7 @@ export default function Data() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
-            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-[#161616] text-xs font-semibold shadow-xl border border-white/15"
+            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold shadow-xl border border-white/15"
           >
             <CheckCircle2 size={16} className="text-[var(--primary-text)] shrink-0" />
             <span>{toast}</span>
@@ -242,7 +242,7 @@ export default function Data() {
                 type="button"
                 onClick={() => setPeriod(p)}
                 className={`h-8 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                  period === p ? 'bg-[var(--primary)] text-[#161616]' : 'text-[#374151] hover:bg-[var(--primary-soft)]'
+                  period === p ? 'bg-[var(--primary)] text-white' : 'text-[#374151] hover:bg-[var(--primary-soft)]'
                 }`}
               >
                 {p}
@@ -262,7 +262,7 @@ export default function Data() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="h-10 px-4 rounded-xl bg-[var(--primary)] text-[#161616] text-[13px] font-semibold hover:bg-[var(--primary-hover)] inline-flex items-center gap-1.5 shadow-[0_8px_24px_var(--primary-glow)] transition-colors cursor-pointer"
+            className="h-10 px-4 rounded-xl bg-[var(--primary)] text-white text-[13px] font-semibold hover:bg-[var(--primary-hover)] inline-flex items-center gap-1.5 shadow-[0_8px_24px_var(--primary-glow)] transition-colors cursor-pointer"
           >
             <Download size={14} />
             <span>Exporter CSV</span>
@@ -411,7 +411,7 @@ export default function Data() {
             >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-7 h-7 rounded-lg bg-[var(--primary)] text-[#161616] text-xs font-bold grid place-items-center shrink-0">
+                  <span className="w-7 h-7 rounded-lg bg-[var(--primary)] text-white text-xs font-bold grid place-items-center shrink-0">
                     {c.id}
                   </span>
                   <span className="text-sm font-bold text-[#161616] truncate">{c.name}</span>
@@ -487,7 +487,7 @@ export default function Data() {
                   onClick={() => setTypeFilter(f.id)}
                   className={`h-8 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                     typeFilter === f.id
-                      ? 'bg-[var(--primary)] text-[#161616]'
+                      ? 'bg-[var(--primary)] text-white'
                       : 'bg-white/55 text-[#374151] hover:bg-[var(--primary-soft)]'
                   }`}
                 >

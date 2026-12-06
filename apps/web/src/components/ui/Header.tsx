@@ -1,6 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Sun, Calendar, Bell, Menu } from 'lucide-react'
+import { Calendar, Bell, Menu } from 'lucide-react'
+import { dynamicWeatherIcon, dynamicWeatherText } from '../../helpers/meteo.helper'
+import MeteoContext from '../../contexts/MeteoContext'
 
 interface NotifItem {
   id: number
@@ -23,6 +25,17 @@ export default function Header({
 }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement | null>(null)
+  const meteo = useContext(MeteoContext)
+  const weatherText = dynamicWeatherText(
+    meteo.temperature_2m,
+    meteo.wind_speed_10m,
+    meteo.relative_humidity_2m
+  )
+  const formattedDate = new Date(meteo.time).toLocaleDateString('fr-FR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 
   useEffect(() => {
     const h = (e: MouseEvent) => {
@@ -51,10 +64,16 @@ export default function Header({
         </div>
 
         <div className={`${CHIP} !hidden md:!flex`}>
-          <Sun size={16} className="text-amber-500" /> 29°C Partiellement nuageux
+          <img
+            src={dynamicWeatherIcon(meteo.temperature_2m, meteo.wind_speed_10m, meteo.relative_humidity_2m)}
+            alt=""
+            aria-hidden
+            className="h-4 w-4 object-contain"
+          />
+          {Math.round(meteo.temperature_2m)}°C {weatherText}
         </div>
         <div className={`${CHIP} !hidden xl:!flex`}>
-          <Calendar size={16} className="text-[var(--primary-text)]" /> Aujourd&apos;hui, 24 Mai 2024
+          <Calendar size={16} className="text-[var(--primary-text)]" /> Aujourd&apos;hui, {formattedDate}
         </div>
 
         <div className="relative" ref={ref}>
@@ -108,7 +127,7 @@ export default function Header({
           </AnimatePresence>
         </div>
 
-        <span className="w-[38px] h-[38px] rounded-full shrink-0 grid place-items-center text-[12px] font-bold text-[#161616] bg-[var(--primary)] border border-white/80 shadow-[0_4px_14px_var(--primary-glow)]">
+        <span className="w-[38px] h-[38px] rounded-full shrink-0 grid place-items-center text-[12px] font-bold text-white bg-[var(--primary)] border border-white/80 shadow-[0_4px_14px_var(--primary-glow)]">
           RB
         </span>
       </div>

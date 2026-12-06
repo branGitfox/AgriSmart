@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useContext, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CheckCircle2 } from 'lucide-react'
 import { INITIAL_PARCELS, type ParcelItem, type PeriodKey } from '../../components/ui/agriShared'
-import axios from 'axios'
+import MeteoContext from '../../contexts/MeteoContext'
 import {
   FertilizerCard,
   HealthAndZones,
@@ -27,6 +27,7 @@ export default function Overview({ onAllReco }: { onAllReco?: () => void }) {
   const [auto, setAuto] = useState(true)
   const [valve, setValve] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const meteo = useContext(MeteoContext)
 
   const showToast = (msg: string) => {
     setToast(msg)
@@ -53,27 +54,6 @@ export default function Overview({ onAllReco }: { onAllReco?: () => void }) {
     showToast(`Parcelle ${id} supprimée de la carte.`)
   }
 
-  const [meteoData, setMeteoData] = useState<MeteoResponse>({ current: {
-    time: "2026-11-30T09:15",
-    interval: 900,
-    temperature_2m: 13.8,
-    wind_speed_10m: 3.4,
-    relative_humidity_2m:12
-  }
-  })
-
-const getMeteoData = async (lat: number, long: number) => {
-        try{
-            await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&current=temperature_2m,wind_speed_10m,relative_humidity_2m`)
-            .then(({data}) => setMeteoData(data))
-        }catch(err){
-            console.log("Erreur lors de la recuperation des données")
-        }
-}
-  
-useEffect(() => {
-  getMeteoData(33.5731104, -7.5898434)
-}, [])
   return (
     <main className="px-4 md:px-6 pt-5 md:pt-6 pb-10">
       {/* Toast notification fluide */}
@@ -83,7 +63,7 @@ useEffect(() => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
-            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-[#161616] text-xs font-semibold shadow-xl border border-white/15"
+            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold shadow-xl border border-white/15"
           >
             <CheckCircle2 size={16} className="text-[var(--primary-text)] shrink-0" />
             <span>{toast}</span>
@@ -103,10 +83,10 @@ useEffect(() => {
       {/* Cartes KPI */}
       <KpiGrid parcels={parcels} />
 
-      {/* Grille principale : Climat/Capteurs/Graphique à gauche + Carte Satellite/IA à droite */}
+      {/* Grille principale : climat, capteurs, graphiques et carte satellite */}
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,544fr)_minmax(0,384fr)] gap-4 items-stretch mb-6">
         <div className="flex flex-col gap-4 min-w-0">
-          <WeatherCard current={meteoData.current} />
+          <WeatherCard current={meteo} />
           <HealthAndZones />
           <NutrientsCard />
           <IrrigationControls

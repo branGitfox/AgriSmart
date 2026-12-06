@@ -2,12 +2,17 @@ import { createBrowserRouter, RouterProvider } from "react-router"
 import Landing from "./pages/Landing"
 import Login from "./pages/Login"
 import Signup from "./pages/Signup"
+import VerifyOtp from "./pages/VerifyOtp"
+import ForgotPassword from "./pages/ForgotPassword"
 import Admin from "./pages/admin/Admin"
 import Overview from "./pages/admin/Overview"
 import Exploitation from "./pages/admin/Exploitation"
 import Plot from "./pages/admin/Plot"
 import Data from "./pages/admin/Data"
 import RecommendationsPage from "./pages/admin/Recommendations"
+import Alerts from "./pages/admin/Alerts"
+import History from "./pages/admin/History"
+import SettingsPage from "./pages/admin/Settings"
 import NotFound from "./components/ui/NotFound"
 
 const router = createBrowserRouter([
@@ -35,6 +40,18 @@ const router = createBrowserRouter([
         path: "recommandations",
         element: <RecommendationsPage />,
       },
+      {
+        path: "alertes",
+        element: <Alerts />,
+      },
+      {
+        path: "historique",
+        element: <History />,
+      },
+      {
+        path: "parametres",
+        element: <SettingsPage />,
+      },
     ],
   },
   {
@@ -48,6 +65,14 @@ const router = createBrowserRouter([
   {
     path: "/signup",
     element: <Signup />,
+  },
+  {
+    path: "/verification-code",
+    element: <VerifyOtp />,
+  },
+  {
+    path: "/mot-de-passe-oublie",
+    element: <ForgotPassword />,
   },
   {
     path:'*',

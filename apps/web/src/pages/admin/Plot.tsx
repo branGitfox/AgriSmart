@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useForm } from 'react-hook-form'
+import { yupResolver } from '@hookform/resolvers/yup'
 import {
   Sprout,
   Droplets,
@@ -27,6 +29,8 @@ import {
 } from '../../components/ui/agriShared'
 import { Pill } from '../../components/ui/UiPrimitives'
 import MapCard from '../../components/ui/MapCard'
+import { createPlotSchema } from '../../helpers/formSchemas'
+import type { CreatePlotFormValues } from '../../types/forms'
 
 type StatusFilter = 'all' | 'green' | 'red' | 'blue'
 type ViewMode = 'grid' | 'map'
@@ -49,14 +53,21 @@ export default function Plot() {
   const [irrigatingIds, setIrrigatingIds] = useState<Record<string, boolean>>({})
   const [showAddModal, setShowAddModal] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
-
-  const [newPlot, setNewPlot] = useState({
-    name: '',
-    note: '',
-    soil: 'Ferrallitique',
-    area: '2,5',
-    hum: '45',
-    harvest: 'Déc 2026',
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<CreatePlotFormValues>({
+    defaultValues: {
+      name: '',
+      note: '',
+      soil: 'Ferrallitique',
+      area: '2,5',
+      hum: '45',
+      harvest: 'Déc 2026',
+    },
+    resolver: yupResolver(createPlotSchema),
   })
 
   const showToast = (msg: string) => {
@@ -125,10 +136,7 @@ export default function Plot() {
     showToast(`Parcelle ${id} supprimée.`)
   }
 
-  const handleCreatePlot = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!newPlot.name.trim()) return
-
+  const handleCreatePlot = (newPlot: CreatePlotFormValues) => {
     const nextCode = String.fromCharCode(65 + parcels.length)
     const humVal = Math.max(5, Math.min(95, Number(newPlot.hum) || 45))
     const tone: Tone = humVal < 30 ? 'red' : humVal > 60 ? 'blue' : 'green'
@@ -160,7 +168,7 @@ export default function Plot() {
     setParcels((prev) => [...prev, created])
     setSelectedId(created.id)
     setShowAddModal(false)
-    setNewPlot({ name: '', note: '', soil: 'Ferrallitique', area: '2,5', hum: '45', harvest: 'Déc 2026' })
+    reset()
     showToast(`Parcelle ${created.id} (${created.name}) créée avec succès.`)
   }
 
@@ -186,7 +194,7 @@ export default function Plot() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
-            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-[#161616] text-xs font-semibold shadow-xl border border-white/15"
+            className="fixed bottom-5 right-5 z-[80] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold shadow-xl border border-white/15"
           >
             <CheckCircle2 size={16} className="text-[var(--primary-text)] shrink-0" />
             <span>{toast}</span>
@@ -212,7 +220,7 @@ export default function Plot() {
               onClick={() => setViewMode('grid')}
               className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-[var(--primary)] text-[#161616]'
+                  ? 'bg-[var(--primary)] text-white'
                   : 'text-[#374151] hover:bg-[var(--primary-soft)]'
               }`}
             >
@@ -224,7 +232,7 @@ export default function Plot() {
               onClick={() => setViewMode('map')}
               className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'map'
-                  ? 'bg-[var(--primary)] text-[#161616]'
+                  ? 'bg-[var(--primary)] text-white'
                   : 'text-[#374151] hover:bg-[var(--primary-soft)]'
               }`}
             >
@@ -236,7 +244,7 @@ export default function Plot() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[var(--primary)] text-[#161616] text-[13px] font-semibold shadow-[0_8px_24px_var(--primary-glow)] hover:bg-[var(--primary-hover)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[var(--primary)] text-white text-[13px] font-semibold shadow-[0_8px_24px_var(--primary-glow)] hover:bg-[var(--primary-hover)] transition-colors cursor-pointer"
           >
             <Plus size={15} />
             <span>Nouvelle parcelle</span>
@@ -357,7 +365,7 @@ export default function Plot() {
                     onClick={() => setFilter(opt.id)}
                     className={`h-9 px-3 rounded-xl text-xs font-semibold whitespace-nowrap inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                       active
-                        ? 'bg-[var(--primary)] text-[#161616] shadow-[0_4px_14px_var(--primary-glow)]'
+                        ? 'bg-[var(--primary)] text-white shadow-[0_4px_14px_var(--primary-glow)]'
                         : 'bg-white text-[#374151] border border-white/70 hover:bg-[var(--primary-soft)]'
                     }`}
                   >
@@ -416,7 +424,7 @@ export default function Plot() {
                           <span
                             className={`w-9 h-9 rounded-xl grid place-items-center text-sm font-bold shrink-0 ${
                               isSelected
-                                ? 'bg-[var(--primary)] text-[#161616]'
+                                ? 'bg-[var(--primary)] text-white'
                                 : 'bg-[var(--primary-soft)] text-[var(--primary-text)] border border-white/75'
                             }`}
                           >
@@ -511,7 +519,7 @@ export default function Plot() {
               >
                 <div className="flex items-start justify-between gap-3 pb-4 border-b border-white/70">
                   <div className="flex items-center gap-3">
-                    <span className="w-11 h-11 rounded-2xl bg-[var(--primary)] text-[#161616] text-base font-bold grid place-items-center shrink-0">
+                    <span className="w-11 h-11 rounded-2xl bg-[var(--primary)] text-white text-base font-bold grid place-items-center shrink-0">
                       {selectedParcel.id}
                     </span>
                     <div>
@@ -644,7 +652,7 @@ export default function Plot() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              onSubmit={handleCreatePlot}
+              onSubmit={handleSubmit(handleCreatePlot)}
               className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-white/75"
             >
               <div className="flex items-center justify-between mb-4">
@@ -669,12 +677,13 @@ export default function Plot() {
                     Culture principale
                   </label>
                   <input
-                    required
+                    id="plot-name"
                     placeholder="Ex : Tomates maraîchères"
-                    value={newPlot.name}
-                    onChange={(e) => setNewPlot({ ...newPlot, name: e.target.value })}
+                    {...register('name')}
+                    aria-invalid={!!errors.name}
                     className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                   />
+                  {errors.name && <p role="alert" className="mt-1 text-[11px] text-red-600">{errors.name.message}</p>}
                 </div>
 
                 <div>
@@ -682,9 +691,9 @@ export default function Plot() {
                     Variété / Note
                   </label>
                   <input
+                    id="plot-note"
                     placeholder="Ex : Plantation sous paillage"
-                    value={newPlot.note}
-                    onChange={(e) => setNewPlot({ ...newPlot, note: e.target.value })}
+                    {...register('note')}
                     className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                   />
                 </div>
@@ -696,18 +705,19 @@ export default function Plot() {
                     </label>
                     <input
                       type="text"
-                      value={newPlot.area}
-                      onChange={(e) => setNewPlot({ ...newPlot, area: e.target.value })}
+                      {...register('area')}
+                      aria-invalid={!!errors.area}
                       className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                     />
+                    {errors.area && <p role="alert" className="mt-1 text-[11px] text-red-600">{errors.area.message}</p>}
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-[#374151] mb-1">
                       Type de sol
                     </label>
                     <select
-                      value={newPlot.soil}
-                      onChange={(e) => setNewPlot({ ...newPlot, soil: e.target.value })}
+                      {...register('soil')}
+                      aria-invalid={!!errors.soil}
                       className="w-full h-10 px-3 rounded-xl border border-black/10 text-sm bg-white outline-none focus:border-[var(--primary-border)]"
                     >
                       {SOIL_TYPES.map((s) => (
@@ -716,6 +726,7 @@ export default function Plot() {
                         </option>
                       ))}
                     </select>
+                    {errors.soil && <p role="alert" className="mt-1 text-[11px] text-red-600">{errors.soil.message}</p>}
                   </div>
                 </div>
 
@@ -725,21 +736,21 @@ export default function Plot() {
                       Humidité initiale (%)
                     </label>
                     <input
-                      type="number"
                       min={5}
                       max={95}
-                      value={newPlot.hum}
-                      onChange={(e) => setNewPlot({ ...newPlot, hum: e.target.value })}
+                      type="number"
+                      {...register('hum')}
+                      aria-invalid={!!errors.hum}
                       className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                     />
+                    {errors.hum && <p role="alert" className="mt-1 text-[11px] text-red-600">{errors.hum.message}</p>}
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-[#374151] mb-1">
                       Récolte prévue
                     </label>
                     <input
-                      value={newPlot.harvest}
-                      onChange={(e) => setNewPlot({ ...newPlot, harvest: e.target.value })}
+                      {...register('harvest')}
                       className="w-full h-10 px-3.5 rounded-xl border border-black/10 text-sm outline-none focus:border-[var(--primary-border)]"
                     />
                   </div>
@@ -756,7 +767,7 @@ export default function Plot() {
                 </button>
                 <button
                   type="submit"
-                  className="h-10 px-5 rounded-xl bg-[var(--primary)] text-[#161616] text-xs font-semibold hover:bg-[var(--primary-hover)] cursor-pointer"
+                  className="h-10 px-5 rounded-xl bg-[var(--primary)] text-white text-xs font-semibold hover:bg-[var(--primary-hover)] cursor-pointer"
                 >
                   Créer la parcelle
                 </button>

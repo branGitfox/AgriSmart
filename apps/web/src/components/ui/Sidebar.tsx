@@ -29,8 +29,8 @@ const NAV_GROUPS = [
     items: [
       { id: 'data', label: 'Données & mesures', icon: Radio, to: '/admin/donnees' },
       { id: 'reco', label: 'Recommandations', icon: Droplet, to: '/admin/recommandations' },
-      { id: 'alerts', label: 'Alertes', icon: BellRing, to: '/alertes', badge: 2 },
-      { id: 'history', label: 'Historique', icon: History, to: '/historique' },
+      { id: 'alerts', label: 'Alertes', icon: BellRing, to: '/admin/alertes', badge: 2 },
+      { id: 'history', label: 'Historique', icon: History, to: '/admin/historique' },
     ],
   },
 ]
@@ -57,7 +57,7 @@ export default function Sidebar({
       collapsed ? 'justify-center px-0 w-11 mx-auto' : 'gap-3 px-3.5 w-full'
     } h-10 rounded-xl text-[13.5px] text-left transition-all duration-200 ease-out cursor-pointer ${
       on
-        ? 'text-[#161616] font-semibold bg-[var(--primary-soft-strong)] border border-[var(--primary-border)] shadow-[0_6px_18px_var(--primary-glow)]'
+        ? 'text-white font-semibold bg-[var(--primary-soft-strong)] border border-[var(--primary-border)] shadow-[0_6px_18px_var(--primary-glow)]'
         : 'font-medium text-[#374151] hover:bg-white/60 hover:text-[#161616] border border-transparent'
     }`
 
@@ -86,7 +86,7 @@ export default function Sidebar({
           onClick={onToggleCollapse}
           aria-label={collapsed ? 'Déplier la barre latérale' : 'Réduire la barre latérale'}
           title={collapsed ? 'Déplier le menu' : 'Réduire en icônes'}
-          className="hidden lg:grid place-items-center absolute -right-3.5 top-7 w-7 h-7 rounded-full glass-panel text-[#161616] hover:bg-[var(--primary)] hover:border-[var(--primary-border)] transition-all duration-200 z-50 cursor-pointer"
+          className="hidden lg:grid place-items-center absolute -right-3.5 top-7 w-7 h-7 rounded-full glass-panel text-[#161616] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary-border)] transition-all duration-200 z-50 cursor-pointer"
         >
           {collapsed ? <PanelLeftOpen size={14} /> : <PanelLeftClose size={14} />}
         </button>
@@ -94,7 +94,7 @@ export default function Sidebar({
         <div className={`h-20 flex items-center ${collapsed ? 'justify-center px-2' : 'justify-between px-5'}`}>
           <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
             {collapsed ? (
-              <span className="w-10 h-10 rounded-xl bg-[var(--primary)] text-[#161616] grid place-items-center shadow-[0_4px_14px_var(--primary-glow)]">
+              <span className="w-10 h-10 rounded-xl bg-[var(--primary)] text-white grid place-items-center shadow-[0_4px_14px_var(--primary-glow)]">
                 <Sprout size={20} strokeWidth={2.2} />
               </span>
             ) : (
@@ -132,13 +132,10 @@ export default function Sidebar({
                       onClose()
                     }}
                   >
-                    {isActive && !collapsed && (
-                      <span className="w-1 h-5 rounded-full bg-[var(--primary-text)] shrink-0" />
-                    )}
                     <Icon
                       size={18}
                       className={`shrink-0 transition-colors ${
-                        isActive ? 'text-[var(--primary-text)]' : 'text-[#4b5563]'
+                        isActive ? 'text-white' : 'text-[#4b5563]'
                       }`}
                     />
                     {!collapsed && <span className="truncate">{label}</span>}
@@ -165,7 +162,7 @@ export default function Sidebar({
             </span>
           )}
           <Link
-            to="/parametres"
+            to="/admin/parametres"
             title={collapsed ? 'Paramètres' : undefined}
             className={itemClass(active === 'settings')}
             onClick={() => {
@@ -175,7 +172,7 @@ export default function Sidebar({
           >
             <Settings
               size={18}
-              className={`shrink-0 ${active === 'settings' ? 'text-[var(--primary-text)]' : 'text-[#4b5563]'}`}
+              className={`shrink-0 ${active === 'settings' ? 'text-white' : 'text-[#4b5563]'}`}
             />
             {!collapsed && <span>Paramètres</span>}
           </Link>
@@ -186,7 +183,7 @@ export default function Sidebar({
               collapsed ? 'justify-center p-1.5' : 'gap-2.5 py-2 pl-2 pr-3'
             } bg-white/55 rounded-2xl border border-white/70 my-1 min-w-0`}
           >
-            <span className="w-8 h-8 rounded-full shrink-0 grid place-items-center text-[11px] font-bold text-[#161616] bg-[var(--primary)] shadow-[0_2px_8px_var(--primary-glow)]">
+            <span className="w-8 h-8 rounded-full shrink-0 grid place-items-center text-[11px] font-bold text-white bg-[var(--primary)] shadow-[0_2px_8px_var(--primary-glow)]">
               RB
             </span>
             {!collapsed && (
