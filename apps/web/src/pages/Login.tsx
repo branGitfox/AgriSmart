@@ -1,19 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
-import { Link } from "react-router"
+import { Link, useNavigate } from "react-router"
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
+import { toast } from "react-hot-toast"
+import axios from "axios"
+import api from "../api/api"
+import { useAuth, type AuthenticatedUser } from "../contexts/auth"
 import landscape from "../assets/landscape.png";
 import { loginSchema } from "../helpers/formSchemas"
-import type { LoginFormValues, LoginProps } from "../types/forms"
+import type { LoginFormValues } from "../types/forms"
 
 const INK = "#161616";
 
 
-export default function Login({ onLogin }: LoginProps) {
+export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const { user, setUser } = useAuth()
+  const navigate = useNavigate()
   const {
     register,
     handleSubmit,
@@ -23,14 +28,34 @@ export default function Login({ onLogin }: LoginProps) {
     resolver: yupResolver(loginSchema),
   })
 
-  async function submitLogin(data: LoginFormValues) {
-    setError(null)
+  useEffect(() => {
+    if (user) {
+      navigate("/admin", { replace: true })
+    }
+  }, [navigate, user])
 
+  async function submitLogin(data: LoginFormValues) {
     try {
       setLoading(true);
-      await onLogin?.({ ...data, email: data.email.trim() })
-    } catch {
-      setError("Adresse e-mail ou mot de passe incorrect.")
+      const { data: session } = await api.post<{ token: string }>("/login", {
+        email: data.email.trim(),
+        password: data.password,
+      })
+      localStorage.setItem("access_token", session.token)
+      try {
+        const { data: currentUser } = await api.get<AuthenticatedUser>("/users/current")
+        setUser(currentUser)
+      } catch (requestError) {
+        localStorage.removeItem("access_token")
+        throw requestError
+      }
+      toast.success("Connexion réussie.")
+      navigate("/admin", { replace: true })
+    } catch (requestError) {
+      const message = axios.isAxiosError<{ detail?: string }>(requestError)
+        ? requestError.response?.data?.detail
+        : null
+      toast.error(typeof message === "string" ? message : "Adresse e-mail ou mot de passe incorrect.")
     } finally {
       setLoading(false);
     }
@@ -155,15 +180,6 @@ export default function Login({ onLogin }: LoginProps) {
                   />
                   Rester connecté
                 </label>
-
-                {error && (
-                  <p
-                    role="alert"
-                    className="rounded-2xl bg-red-50 px-4 py-3 text-[13px] text-red-700"
-                  >
-                    {error}
-                  </p>
-                )}
 
                 <button
                   type="submit"

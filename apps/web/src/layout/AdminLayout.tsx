@@ -4,6 +4,8 @@ import axios from 'axios'
 import Header from '../components/ui/Header'
 import Sidebar from '../components/ui/Sidebar'
 import MeteoContext from '../contexts/MeteoContext'
+import { useAuth } from '../contexts/auth'
+import { useNavigate } from 'react-router'
 
 function resolveActiveNav(pathname: string): string {
   if (pathname.includes('/exploitation')) return 'farm'
@@ -18,6 +20,8 @@ function resolveActiveNav(pathname: string): string {
 
 function AdminLayout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
   const [active, setActive] = useState(() => resolveActiveNav(pathname))
   const [menuOpen, setMenuOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
@@ -86,7 +90,11 @@ function AdminLayout({ children }: { children: React.ReactNode }) {
           onClose={() => setMenuOpen(false)}
           collapsed={collapsed}
           onToggleCollapse={() => setCollapsed((c) => !c)}
-          onLogout={() => null}
+          user={user}
+          onLogout={() => {
+            logout()
+            navigate('/login', { replace: true })
+          }}
         />
 
         <div

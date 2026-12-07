@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Calendar, Bell, Menu } from 'lucide-react'
 import { dynamicWeatherIcon, dynamicWeatherText } from '../../helpers/meteo.helper'
 import MeteoContext from '../../contexts/MeteoContext'
+import { useAuth, getUserInitials } from '../../contexts/auth'
 
 interface NotifItem {
   id: number
@@ -26,6 +27,7 @@ export default function Header({
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement | null>(null)
   const meteo = useContext(MeteoContext)
+  const { user } = useAuth()
   const weatherText = dynamicWeatherText(
     meteo.temperature_2m,
     meteo.wind_speed_10m,
@@ -60,7 +62,7 @@ export default function Header({
         </button>
 
         <div className="mr-auto text-[15px] md:text-[17px] font-semibold text-[#161616] leading-tight truncate">
-          Bonjour, Bienvenue sur AgriSmart
+          Bonjour, {user?.username ?? 'Bienvenue sur AgriSmart'}
         </div>
 
         <div className={`${CHIP} !hidden md:!flex`}>
@@ -127,9 +129,14 @@ export default function Header({
           </AnimatePresence>
         </div>
 
-        <span className="w-[38px] h-[38px] rounded-full shrink-0 grid place-items-center text-[12px] font-bold text-white bg-[var(--primary)] border border-white/80 shadow-[0_4px_14px_var(--primary-glow)]">
-          RB
-        </span>
+        {user && (
+          <span
+            title={user.username}
+            className="w-[38px] h-[38px] rounded-full shrink-0 grid place-items-center text-[12px] font-bold text-white bg-[var(--primary)] border border-white/80 shadow-[0_4px_14px_var(--primary-glow)]"
+          >
+            {getUserInitials(user.username)}
+          </span>
+        )}
       </div>
     </header>
   )

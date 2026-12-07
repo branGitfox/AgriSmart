@@ -14,11 +14,14 @@ import Alerts from "./pages/admin/Alerts"
 import History from "./pages/admin/History"
 import SettingsPage from "./pages/admin/Settings"
 import NotFound from "./components/ui/NotFound"
+import Protect from "./components/security/Protect"
+import { Toaster } from "react-hot-toast"
+import { AuthProvider } from "./contexts/AuthContext"
 
 const router = createBrowserRouter([
   {
     path: "/admin",
-    element: <Admin />,
+    element: <Protect><Admin /></Protect>,
     children: [
       {
         index: true,
@@ -83,7 +86,12 @@ const router = createBrowserRouter([
 
 function App() {
   return (
-    <RouterProvider router={router} />
+    <>
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
+      <Toaster position="top-center" reverseOrder={false} />
+    </>
   )
 }
 

@@ -1,37 +1,65 @@
-import  {  useEffect, useState, type ReactNode } from 'react'
-
+import { useEffect, useState, type ReactNode } from 'react'
+import { Loader2 } from 'lucide-react'
+import { toast } from 'react-hot-toast'
 import api from '../../api/api'
 import { Navigate } from 'react-router'
-
+import { useAuth, type AuthenticatedUser } from '../../contexts/auth'
 
 function Protect({children}:{children:ReactNode}) {
-    const [isConnected, setIsConnected] = useState<boolean|null>(null)
-   
-    const getUser = async () => {
-        try{
-            await api.get('/users/current')
-            .then(() => setIsConnected(true))
-            .catch(() =>setIsConnected(false) )
-        }catch(err){
-            setIsConnected(false)
+    const [isLoading, setIsLoading] = useState(true)
+    const { user, setUser } = useAuth()
+
+    useEffect(() => {
+        let isMounted = true
+
+        const getUser = async () => {
+            if (user) {
+                setIsLoading(false)
+                return
+            }
+
+            if (!localStorage.getItem('access_token')) {
+                setIsLoading(false)
+                return
+            }
+
+            try {
+                const { data } = await api.get<AuthenticatedUser>('/users/current')
+                if (isMounted) {
+                    setUser(data)
+                }
+            } catch {
+                localStorage.removeItem('access_token')
+                if (isMounted) {
+                    setUser(null)
+                    toast.error('Session expirée, veuillez vous reconnecter.')
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoading(false)
+                }
+            }
         }
+
+        void getUser()
+        return () => {
+            isMounted = false
+        }
+    }, [setUser, user])
+
+    if (isLoading) {
+        return (
+            <div className="fixed inset-0 grid place-items-center" role="status" aria-label="Vérification de la session">
+                <Loader2 className="h-7 w-7 animate-spin text-violet-500" />
+            </div>
+        )
     }
 
-   
-    useEffect( () => {
-        getUser()
-    }, [])
-
-    if(isConnected===null){
-        return <div className="w-5 h-5 border-2 border-violet-500 border-t-transparent rounded-full animate-spin  self-center absolute top-1/2 left-1/2" />
+    if (user) {
+        return <>{children}</>
     }
 
-   if(isConnected){return<>{children}</>}
-
-   return <Navigate to={'/login'}/>
-
-
-
+    return <Navigate to="/login" replace />
 }
 
 export default Protect

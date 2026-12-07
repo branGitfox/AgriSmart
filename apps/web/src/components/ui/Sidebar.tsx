@@ -14,6 +14,8 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
 } from 'lucide-react'
+import type { AuthenticatedUser } from '../../contexts/auth'
+import { getUserInitials } from '../../contexts/auth'
 
 const NAV_GROUPS = [
   {
@@ -42,6 +44,7 @@ export default function Sidebar({
   onClose,
   collapsed,
   onToggleCollapse,
+  user,
   onLogout,
 }: {
   active: string
@@ -50,8 +53,12 @@ export default function Sidebar({
   onClose: () => void
   collapsed: boolean
   onToggleCollapse: () => void
+  user: AuthenticatedUser | null
   onLogout: () => void
 }) {
+  const username = user?.username ?? 'Utilisateur'
+  const initials = user ? getUserInitials(user.username) : '??'
+
   const itemClass = (on: boolean) =>
     `relative flex items-center ${
       collapsed ? 'justify-center px-0 w-11 mx-auto' : 'gap-3 px-3.5 w-full'
@@ -178,19 +185,19 @@ export default function Sidebar({
           </Link>
 
           <div
-            title={collapsed ? 'Ravomanana B.F — Exploitation Agropastorale de Mouila' : undefined}
+            title={collapsed ? `${username} — ${user?.email ?? ''}` : undefined}
             className={`flex items-center ${
               collapsed ? 'justify-center p-1.5' : 'gap-2.5 py-2 pl-2 pr-3'
             } bg-white/55 rounded-2xl border border-white/70 my-1 min-w-0`}
           >
             <span className="w-8 h-8 rounded-full shrink-0 grid place-items-center text-[11px] font-bold text-white bg-[var(--primary)] shadow-[0_2px_8px_var(--primary-glow)]">
-              RB
+              {initials}
             </span>
             {!collapsed && (
               <div className="min-w-0 leading-tight">
-                <b className="block text-xs font-semibold truncate text-[#161616]">Ravomanana B.F</b>
+                <b className="block text-xs font-semibold truncate text-[#161616]">{username}</b>
                 <small className="block text-[11px] font-medium text-[#4b5563] truncate">
-                  Exploitation de Mouila
+                  {user?.email ?? user?.role.role_name ?? ''}
                 </small>
               </div>
             )}
