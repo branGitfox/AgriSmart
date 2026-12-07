@@ -41,7 +41,6 @@ class User(Base):
     active = Column(Boolean, nullable=False, server_default="true")
     role_id = Column(Integer, ForeignKey('roles.id', ondelete="CASCADE"), nullable=False)
     role = relationship('Role')
-    depenses = relationship('Depense', back_populates='user')
     created_at = Column(TIMESTAMP(timezone=True), nullable=False, server_default=text("now()"))
 
 
