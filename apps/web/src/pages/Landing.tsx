@@ -41,6 +41,7 @@ const SOLUTIONS = [
     text: "Conditions locales et prévisions, mesurées au plus près de la culture.",
   },
   {
+    
     icon: Lightbulb,
     title: "Conseils agronomiques",
     text: "Des conseils clairs sur le bon moment pour irriguer, traiter ou récolter.",
