@@ -19,6 +19,7 @@ import Features from "../components/landing/Features";
 import HowItWorks from "../components/landing/HowItWorks";
 import FinalCTA from "../components/landing/FinalCTA";
 import Footer from "../components/landing/Footer";
+import api from "../api/api";
 
 const INK = "#161616";
 const SCROLL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -266,6 +267,19 @@ function About() {
 }
 
 export default function Landing() {
+  const checkHealth = async () => {
+    try{
+          await api.get('/').then((res) => {
+            console.log(res.data)
+          })    
+    }catch(err){
+      console.log(err)
+    }
+  }
+  useEffect(() => {
+    checkHealth()
+  }, [])
+
   useEffect(() => {
     const el = document.documentElement;
     const prev = el.style.scrollBehavior;
