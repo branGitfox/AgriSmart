@@ -200,13 +200,13 @@ export default function Login() {
 
               <p className="mt-8 text-center text-[13px] text-neutral-400">
                 Pas encore de compte ?{" "}
-                <a
-                  href="/#top"
+                <Link
+                  to="/signup"
                   className="font-medium underline underline-offset-4 transition-opacity hover:opacity-60"
                   style={{ color: INK }}
                 >
                   Demander une démo
-                </a>
+                </Link>
               </p>
             </div>
           </main>
