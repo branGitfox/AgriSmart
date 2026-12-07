@@ -1,0 +1,7 @@
+.venv
+.env
+/app/router/__pycache__
+.idea
+/app/uploads/.gitkeep
+/app/uploads/customers/*
+/app/uploads/products/*
