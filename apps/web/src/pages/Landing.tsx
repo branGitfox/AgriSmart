@@ -267,18 +267,7 @@ function About() {
 }
 
 export default function Landing() {
-  const checkHealth = async () => {
-    try{
-          await api.get('/').then((res) => {
-            console.log(res.data)
-          })    
-    }catch(err){
-      console.log(err)
-    }
-  }
-  useEffect(() => {
-    checkHealth()
-  }, [])
+
 
   useEffect(() => {
     const el = document.documentElement;

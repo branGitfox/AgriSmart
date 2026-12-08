@@ -180,7 +180,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.28, ease: EASE }}
           className="mt-6 max-w-[60ch] text-[15px] leading-[1.6] text-neutral-600 md:text-[17px]"
         >
-          Gérez vos parcelles agricoles avec précision grâce aux données en temps réel, au suivi continu et à des outils conçus pour chaque parcelle.
+          une plateforme intelligente d'agriculture de précision pour l'optimisation de l'irrigation et des rendements agricoles.
         </motion.p>
 
         <motion.div

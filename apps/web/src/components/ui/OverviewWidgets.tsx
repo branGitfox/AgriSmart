@@ -50,7 +50,7 @@ export function OverviewTopBar({
               type="button"
               onClick={() => onPeriodChange(p)}
               className={`relative z-10 px-3.5 h-8 rounded-full text-[13px] transition-colors cursor-pointer ${
-                period === p ? 'font-semibold text-[#161616]' : 'font-medium text-[#4b5a52] hover:text-[#161616]'
+                period === p ? 'font-semibold text-white' : 'font-medium text-[#4b5a52] hover:text-white/20'
               }`}
             >
               {period === p && (
